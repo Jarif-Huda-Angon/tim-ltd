@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
+import { TimLogo } from './TimLogo';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
@@ -27,14 +28,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#F1DCE2] bg-[#FFF5F7]/90 backdrop-blur-md dark:border-[#27272A] dark:bg-[#09090B]/90">
+    <header className="sticky top-0 z-40 border-b border-[#F1DCE2] bg-[#FFF5F7]/90 backdrop-blur-md dark:border-[#EF233C]/20 dark:bg-[#09090B]/90">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Clean single-line Brand Wordmark */}
+        {/* Zone 1: Clean single-line Brand Wordmark with TIM Emblem */}
         <a
           href="#top"
-          className="text-base font-extrabold tracking-tight text-[#18181B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2A55] dark:text-[#FAFAFA] dark:focus-visible:outline-[#EF233C]"
+          className="inline-flex items-center gap-2.5 text-base font-extrabold tracking-tight text-[#18181B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2A55] dark:text-[#FAFAFA] dark:focus-visible:outline-[#EF233C]"
         >
-          TIM <span className="font-medium text-[#52525B] dark:text-[#A1A1AA]">/ The IT Mechanics</span>
+          <TimLogo size="sm" />
+          <span>
+            TIM <span className="font-medium text-[#52525B] dark:text-[#A1A1AA]">/ The IT Mechanics</span>
+          </span>
         </a>
 
         {/* Zone 2: 5 concise single-line text navigation links */}

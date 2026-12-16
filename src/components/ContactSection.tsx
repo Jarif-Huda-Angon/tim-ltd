@@ -20,6 +20,7 @@ import {
   createInquirySubmission,
   validateInquiryForm,
 } from '../utils/portfolioLogic';
+import { NeonCard } from './NeonCard';
 
 interface ContactSectionProps {
   selectedService: InquiryServiceOption;
@@ -27,6 +28,32 @@ interface ContactSectionProps {
 }
 
 const STORAGE_KEY = 'tim-submitted-inquiries';
+
+const SERVICE_BLUEPRINT_PREVIEW: Record<
+  InquiryServiceOption,
+  { stack: string; reference: string }
+> = {
+  'Real Estate Website': {
+    stack: 'Custom Search Taxonomy · ACF Pro / Next.js · Direct Buyer Lead Routing',
+    reference: 'Modeled after Nelaza Ltd & TIM Real Estate Vertical',
+  },
+  'Custom CRM': {
+    stack: 'TypeScript · PostgreSQL / Firebase · Kanban SLA Engine · 2-Way Sheets Sync',
+    reference: 'Modeled after CounselPilot & 4UEducation CRM',
+  },
+  'Mobile/Web App': {
+    stack: 'React / Vite · Android / Google Play Package · Firebase Auth & Firestore',
+    reference: 'Modeled after ScholarBridge & Gym-Flow',
+  },
+  'AI Automation': {
+    stack: 'Server-Side LLM APIs · Make.com Webhooks · WhatsApp Cloud API',
+    reference: 'Modeled after Project BaBa & AI-Mechanics (AIM)',
+  },
+  Other: {
+    stack: 'Tailored Full-Stack Architecture · Express / Next.js · Custom API Integrations',
+    reference: 'Scoped directly with TIM engineering lead',
+  },
+};
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedService,
@@ -129,6 +156,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     });
   };
 
+  const dynamicStackHint = SERVICE_BLUEPRINT_PREVIEW[form.serviceNeeded];
+
   return (
     <section
       id="contact"
@@ -138,7 +167,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Direct Engineering Contact & Verified Channels */}
           <div className="lg:col-span-5">
-            <div className="font-mono text-xs font-medium text-[#FF2A55] dark:text-[#EF233C]">
+            <div className="font-mono text-xs font-medium text-[#D91B42] dark:text-[#EF233C]">
               06. Start a Project
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl dark:text-[#FAFAFA]">
@@ -149,89 +178,110 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               will speak directly with the engineering lead building your system.
             </p>
 
+            {/* Dynamic Architecture Recommendation Box reacting to chosen Service */}
+            <div className="tim-command-box mt-6 rounded-2xl p-4 text-[#FAFAFA]">
+              <div className="font-mono text-[11px] font-semibold text-[#FF4D6D]">
+                Dynamic Architecture Match · {form.serviceNeeded}
+              </div>
+              <div className="mt-1.5 font-mono text-xs leading-relaxed text-white">
+                {dynamicStackHint.stack}
+              </div>
+              <div className="mt-1.5 text-xs text-[#A1A1AA]">
+                {dynamicStackHint.reference}
+              </div>
+            </div>
+
             {/* Verified Official Channels */}
-            <div className="mt-8 space-y-3">
-              <a
-                href={`mailto:${OFFICIAL_CHANNELS.contactEmail}`}
-                className="flex items-center justify-between rounded-xl border border-[#EBCFD7] bg-white px-4 py-3.5 transition-colors hover:border-[#FF2A55] dark:border-[#27272A] dark:bg-[#111114] dark:hover:border-[#EF233C]"
-              >
-                <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
-                  <div>
-                    <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                      Official Agency Email
-                    </div>
-                    <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      {OFFICIAL_CHANNELS.contactEmail}
+            <div className="mt-6 space-y-3">
+              <NeonCard className="rounded-xl">
+                <a
+                  href={`mailto:${OFFICIAL_CHANNELS.contactEmail}`}
+                  className="flex items-center justify-between px-4 py-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                        Official Agency Email
+                      </div>
+                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                        {OFFICIAL_CHANNELS.contactEmail}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
-              </a>
+                  <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+                </a>
+              </NeonCard>
 
-              <a
-                href={OFFICIAL_CHANNELS.githubProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[#EBCFD7] bg-white px-4 py-3.5 transition-colors hover:border-[#FF2A55] dark:border-[#27272A] dark:bg-[#111114] dark:hover:border-[#EF233C]"
-              >
-                <div className="flex items-center gap-3">
-                  <Code2 className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
-                  <div>
-                    <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                      Verified GitHub Profile
-                    </div>
-                    <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      github.com/Jarif-Huda-Angon
+              <NeonCard className="rounded-xl">
+                <a
+                  href={OFFICIAL_CHANNELS.githubProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <Code2 className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                        Verified GitHub Profile
+                      </div>
+                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                        github.com/Jarif-Huda-Angon
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
-              </a>
+                  <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+                </a>
+              </NeonCard>
 
-              <a
-                href={OFFICIAL_CHANNELS.linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[#EBCFD7] bg-white px-4 py-3.5 transition-colors hover:border-[#FF2A55] dark:border-[#27272A] dark:bg-[#111114] dark:hover:border-[#EF233C]"
-              >
-                <div className="flex items-center gap-3">
-                  <Globe className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
-                  <div>
-                    <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                      LinkedIn & Founder Network
-                    </div>
-                    <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      linkedin.com/in/jarif-huda-angon
+              <NeonCard className="rounded-xl">
+                <a
+                  href={OFFICIAL_CHANNELS.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <Globe className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                        LinkedIn & Founder Network
+                      </div>
+                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                        linkedin.com/in/jarif-huda-angon
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
-              </a>
+                  <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+                </a>
+              </NeonCard>
 
-              <a
-                href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[#EBCFD7] bg-white px-4 py-3.5 transition-colors hover:border-[#FF2A55] dark:border-[#27272A] dark:bg-[#111114] dark:hover:border-[#EF233C]"
-              >
-                <div className="flex items-center gap-3">
-                  <Globe className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
-                  <div>
-                    <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                      TIM Real Estate Vertical
-                    </div>
-                    <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      {OFFICIAL_CHANNELS.realEstateVerticalDomain}
+              <NeonCard className="rounded-xl">
+                <a
+                  href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <Globe className="h-4 w-4 text-[#FF2A55] dark:text-[#EF233C]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                        TIM Real Estate Vertical
+                      </div>
+                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                        {OFFICIAL_CHANNELS.realEstateVerticalDomain}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
-              </a>
+                  <ArrowUpRight className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+                </a>
+              </NeonCard>
             </div>
 
             {submittedList.length > 0 && (
-              <div className="mt-6 rounded-xl border border-[#F1DCE2] bg-white p-4 dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="mt-6 rounded-xl border border-[#F1DCE2] bg-white p-4 dark:border-[#EF233C]/25 dark:bg-[#0D0D11]">
                 <div className="font-mono text-xs tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
                   Recorded Project Briefs in Session: {submittedList.length} (Latest:{' '}
                   <span className="font-semibold text-[#18181B] dark:text-[#FAFAFA]">
@@ -245,7 +295,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
           {/* Right Column: High-Converting Validated Project Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#EBCFD7] bg-white p-6 shadow-[0_12px_36px_rgba(255,42,85,0.06)] sm:p-8 dark:border-[#27272A] dark:bg-[#111114] dark:shadow-none">
+            <NeonCard className="p-6 sm:p-8">
               {latestSubmission ? (
                 <div role="status" aria-live="polite" className="space-y-5">
                   <div className="flex items-start gap-3">
@@ -535,7 +585,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                 </form>
               )}
-            </div>
+            </NeonCard>
           </div>
         </div>
       </div>

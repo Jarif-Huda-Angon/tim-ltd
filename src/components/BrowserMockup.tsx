@@ -31,15 +31,15 @@ export const BrowserMockup: React.FC<BrowserMockupProps> = ({
 }) => {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-[#EBCFD7] bg-[#FFF9FA] dark:border-[#27272A] dark:bg-[#0C0C0F] ${
+      className={`overflow-hidden rounded-xl border border-[#EBCFD7] bg-[#FFF9FA] dark:border-[#EF233C]/25 dark:bg-[#070709] ${
         compact ? 'h-48' : 'h-56 sm:h-64'
-      } flex flex-col select-none`}
+      } flex flex-col select-none transition-colors duration-200 group-hover:border-[#FF2A55]/50 dark:group-hover:border-[#EF233C]/55`}
       aria-hidden="true"
     >
       {/* Clean Browser Chrome */}
-      <div className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-[#EBCFD7] bg-[#FFFFFF] px-3 dark:border-[#27272A] dark:bg-[#141418]">
+      <div className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-[#EBCFD7] bg-[#FFFFFF] px-3 dark:border-[#EF233C]/20 dark:bg-[#0E0E12]">
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
+          <span className="h-2 w-2 rounded-full bg-[#FF2A55]/70 dark:bg-[#EF233C]" />
           <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
           <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
         </div>

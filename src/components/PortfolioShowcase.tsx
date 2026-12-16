@@ -5,6 +5,8 @@ import {
   Layers,
   Code2,
   X,
+  Monitor,
+  Cpu,
 } from 'lucide-react';
 import {
   FILTER_TABS,
@@ -18,6 +20,7 @@ import {
   filterProjects,
 } from '../utils/portfolioLogic';
 import { BrowserMockup } from './BrowserMockup';
+import { NeonCard } from './NeonCard';
 
 interface PortfolioShowcaseProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -28,6 +31,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<FilterTab>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [cardDisplayMode, setCardDisplayMode] = useState<'preview' | 'architecture'>('preview');
 
   const filteredProjects = useMemo(
     () => filterProjects(PROJECTS, activeTab, searchQuery),
@@ -49,7 +53,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="font-mono text-xs font-medium text-[#FF2A55] dark:text-[#EF233C]">
+              <div className="font-mono text-xs font-medium text-[#D91B42] dark:text-[#EF233C]">
                 01. Client Proof & Verified Production Systems
               </div>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl dark:text-[#FAFAFA]">
@@ -61,34 +65,63 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
               </p>
             </div>
 
-            {/* Search Input */}
-            <div className="w-full lg:w-72">
-              <label htmlFor="portfolio-search" className="sr-only">
-                Filter projects by keyword, industry, or tech stack
-              </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="portfolio-search"
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search stack, Cyprus, CRM..."
-                  className="h-10 w-full rounded-lg border border-[#EBCFD7] bg-white pr-8 pl-9 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#FF2A55] focus:outline-none dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA] dark:focus:border-[#EF233C]"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear project search"
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
+            {/* Search Input & Card View Toggle */}
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              <div className="inline-flex rounded-lg border border-[#EBCFD7] bg-white p-1 dark:border-[#EF233C]/25 dark:bg-[#0D0D11]">
+                <button
+                  type="button"
+                  onClick={() => setCardDisplayMode('preview')}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    cardDisplayMode === 'preview'
+                      ? 'bg-[#FF2A55] text-white dark:bg-[#EF233C]'
+                      : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                  }`}
+                >
+                  <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>UI Preview</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardDisplayMode('architecture')}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    cardDisplayMode === 'architecture'
+                      ? 'bg-[#FF2A55] text-white dark:bg-[#EF233C]'
+                      : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                  }`}
+                >
+                  <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Architecture</span>
+                </button>
+              </div>
+
+              <div className="w-full sm:w-64">
+                <label htmlFor="portfolio-search" className="sr-only">
+                  Filter projects by keyword, industry, or tech stack
+                </label>
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="portfolio-search"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search stack, Cyprus, CRM..."
+                    className="h-10 w-full rounded-lg border border-[#EBCFD7] bg-white pr-8 pl-9 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#FF2A55] focus:outline-none dark:border-[#EF233C]/25 dark:bg-[#0D0D11] dark:text-[#FAFAFA] dark:focus:border-[#EF233C]"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear project search"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -98,7 +131,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#EBCFD7] bg-white p-1.5 dark:border-[#27272A] dark:bg-[#111114]"
+              className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#EBCFD7] bg-white p-1.5 dark:border-[#EF233C]/25 dark:bg-[#0D0D11]"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeTab === tab;
@@ -110,9 +143,9 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab)}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2A55] ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2A55] ${
                       isActive
-                        ? 'bg-[#FF2A55] text-white dark:bg-[#EF233C]'
+                        ? 'bg-[#FF2A55] text-white shadow-[0_0_16px_-2px_rgba(255,42,85,0.55)] dark:bg-[#EF233C] dark:shadow-[0_0_18px_-2px_rgba(239,35,60,0.65)]'
                         : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
                     }`}
                   >
@@ -136,7 +169,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
 
           {/* Empty State if Search Finds Nothing */}
           {filteredProjects.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-[#EBCFD7] bg-white p-10 text-center dark:border-[#27272A] dark:bg-[#111114]">
+            <div className="mt-10 rounded-2xl border border-[#EBCFD7] bg-white p-10 text-center dark:border-[#EF233C]/25 dark:bg-[#0D0D11]">
               <p className="text-base font-semibold text-[#18181B] dark:text-[#FAFAFA]">
                 No systems matched “{searchQuery}” in {activeTab}.
               </p>
@@ -157,21 +190,22 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
           ) : (
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
               {filteredProjects.map((project) => (
-                <article
+                <NeonCard
                   key={project.id}
-                  className={`group flex flex-col justify-between rounded-2xl border border-[#EBCFD7] bg-white p-6 shadow-[0_8px_28px_rgba(255,42,85,0.04)] transition-colors duration-150 hover:border-[#FF2A55]/70 dark:border-[#27272A] dark:bg-[#111114] dark:shadow-none dark:hover:border-[#EF233C]/70 ${
+                  as="article"
+                  className={`group p-6 ${
                     project.id === 'nelaza-ltd' && activeTab === 'All' && !searchQuery
                       ? 'lg:col-span-2'
                       : ''
                   }`}
                 >
                   <div>
-                    {/* Clean Unboxed Metadata Header (Zero Static Pill Enclosures) */}
+                    {/* Clean Unboxed Metadata Header */}
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                       <div className="flex flex-wrap items-center gap-2 text-[#52525B] dark:text-[#A1A1AA]">
                         <span>{project.industry}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-semibold text-[#FF2A55] dark:text-[#EF233C]">
+                        <span className="font-semibold text-[#D91B42] dark:text-[#FF4D6D]">
                           {project.status}
                         </span>
                       </div>
@@ -181,7 +215,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                           href={project.verticalBadge.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#FF2A55] underline decoration-[#FF2A55]/40 underline-offset-4 transition-colors hover:decoration-[#FF2A55] dark:text-[#EF233C] dark:decoration-[#EF233C]/40 dark:hover:decoration-[#EF233C]"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#D91B42] underline decoration-[#FF2A55]/40 underline-offset-4 transition-colors hover:decoration-[#FF2A55] dark:text-[#FF4D6D] dark:decoration-[#EF233C]/40 dark:hover:decoration-[#EF233C]"
                         >
                           <span>{project.verticalBadge.domain}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -199,16 +233,39 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                       </p>
                     </div>
 
-                    {/* Browser-Frame Project UI Preview */}
-                    <div className="mt-5">
-                      <BrowserMockup
-                        variant={project.mockupVariant}
-                        domain={project.domainDisplay}
-                      />
-                    </div>
+                    {/* Dynamic Mode: UI Preview vs Architecture Layers */}
+                    {cardDisplayMode === 'preview' ? (
+                      <div className="mt-5">
+                        <BrowserMockup
+                          variant={project.mockupVariant}
+                          domain={project.domainDisplay}
+                        />
+                      </div>
+                    ) : (
+                      <div className="mt-5 rounded-xl border border-[#EBCFD7] bg-[#FFF9FA] p-4 dark:border-[#EF233C]/25 dark:bg-[#070709]">
+                        <div className="font-mono text-[11px] font-semibold text-[#D91B42] dark:text-[#FF4D6D]">
+                          System Architecture Blueprint
+                        </div>
+                        <div className="mt-3 divide-y divide-[#F1DCE2] dark:divide-white/10">
+                          {project.architecture.map((layer) => (
+                            <div
+                              key={layer.layer}
+                              className="flex flex-col gap-1 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                            >
+                              <span className="font-mono text-xs font-semibold text-[#18181B] shrink-0 dark:text-[#FAFAFA]">
+                                {layer.layer}
+                              </span>
+                              <span className="text-xs text-[#52525B] sm:text-right dark:text-[#A1A1AA]">
+                                {layer.spec}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Problem / Solution Breakdown */}
-                    <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#F1DCE2] pt-4 sm:grid-cols-2 dark:border-[#27272A]">
+                    <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#F1DCE2] pt-4 sm:grid-cols-2 dark:border-white/10">
                       <div>
                         <div className="font-mono text-[11px] font-semibold text-[#52525B] dark:text-[#A1A1AA]">
                           Bottleneck
@@ -229,7 +286,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                   </div>
 
                   {/* Tech Stack & Action Row */}
-                  <div className="mt-6 border-t border-[#F1DCE2] pt-4 dark:border-[#27272A]">
+                  <div className="mt-6 border-t border-[#F1DCE2] pt-4 dark:border-white/10">
                     <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
                       {project.techStack.join(' · ')}
                     </div>
@@ -239,9 +296,9 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                         type="button"
                         onClick={() => onSelectProject(project)}
                         aria-label={`Inspect architecture for ${project.title}`}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#EBCFD7] bg-[#FFF5F7] px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#FF2A55] whitespace-nowrap shrink-0 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#EF233C]"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#EBCFD7] bg-[#FFF5F7] px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:border-[#EF233C]/35 dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#FF4D6D]"
                       >
-                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Layers className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" aria-hidden="true" />
                         <span>Inspect Architecture</span>
                       </button>
 
@@ -264,7 +321,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                             href={project.secondaryLiveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#FF2A55] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#EF233C]"
+                            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#FF4D6D]"
                           >
                             <span>{project.secondaryLiveLabel || 'Secondary Portal'}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -277,7 +334,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open live deployment for ${project.title}`}
-                            className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-[#FF2A55] transition-colors hover:text-[#FF335F] whitespace-nowrap shrink-0 dark:text-[#EF233C] dark:hover:text-[#FAFAFA]"
+                            className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-[#D91B42] transition-colors hover:text-[#FF335F] whitespace-nowrap shrink-0 dark:text-[#FF4D6D] dark:hover:text-white"
                           >
                             <span>Live System</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -286,7 +343,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                       </div>
                     </div>
                   </div>
-                </article>
+                </NeonCard>
               ))}
             </div>
           )}
@@ -301,7 +358,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="font-mono text-xs font-medium text-[#FF2A55] dark:text-[#EF233C]">
+              <div className="font-mono text-xs font-medium text-[#D91B42] dark:text-[#EF233C]">
                 02. In-House Product Ecosystem
               </div>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl dark:text-[#FAFAFA]">
@@ -318,7 +375,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
               href={OFFICIAL_CHANNELS.githubReposUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-lg border border-[#EBCFD7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#FF2A55] whitespace-nowrap shrink-0 md:self-auto dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#EF233C]"
+              className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-lg border border-[#EBCFD7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#D91B42] whitespace-nowrap shrink-0 md:self-auto dark:border-[#EF233C]/35 dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#FF4D6D]"
             >
               <Code2 className="h-4 w-4" aria-hidden="true" />
               <span>Inspect All GitHub Repositories</span>
@@ -331,15 +388,13 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
             {saasProjects.map((product, index) => {
               const isWide = index === 0 || index === 5;
               return (
-                <div
+                <NeonCard
                   key={product.id}
-                  className={`flex flex-col justify-between rounded-2xl border border-[#EBCFD7] bg-white p-6 shadow-[0_8px_28px_rgba(255,42,85,0.04)] transition-colors duration-150 hover:border-[#FF2A55]/70 dark:border-[#27272A] dark:bg-[#111114] dark:shadow-none dark:hover:border-[#EF233C]/70 ${
-                    isWide ? 'lg:col-span-2' : 'lg:col-span-1'
-                  }`}
+                  className={`group p-6 ${isWide ? 'lg:col-span-2' : 'lg:col-span-1'}`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                      <span className="font-semibold text-[#FF2A55] dark:text-[#EF233C]">
+                      <span className="font-semibold text-[#D91B42] dark:text-[#FF4D6D]">
                         {product.status}
                       </span>
                       <span className="text-[#52525B] dark:text-[#A1A1AA]">
@@ -363,7 +418,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-5 border-t border-[#F1DCE2] pt-4 dark:border-[#27272A]">
+                  <div className="mt-5 border-t border-[#F1DCE2] pt-4 dark:border-white/10">
                     <div className="font-mono text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
                       {product.techStack.join(' · ')}
                     </div>
@@ -373,7 +428,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                         type="button"
                         onClick={() => onSelectProject(product)}
                         aria-label={`Open technical specs for ${product.title}`}
-                        className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#18181B] underline decoration-[#EBCFD7] underline-offset-4 transition-colors hover:text-[#FF2A55] hover:decoration-[#FF2A55] whitespace-nowrap shrink-0 dark:text-[#FAFAFA] dark:decoration-[#3F3F46] dark:hover:text-[#EF233C] dark:hover:decoration-[#EF233C]"
+                        className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#18181B] underline decoration-[#EBCFD7] underline-offset-4 transition-colors hover:text-[#D91B42] hover:decoration-[#FF2A55] whitespace-nowrap shrink-0 dark:text-[#FAFAFA] dark:decoration-[#EF233C]/40 dark:hover:text-[#FF4D6D] dark:hover:decoration-[#EF233C]"
                       >
                         <span>System Breakdown</span>
                       </button>
@@ -397,7 +452,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Launch ${product.title}`}
-                            className="inline-flex min-h-9 items-center gap-1 font-mono text-xs font-semibold text-[#FF2A55] hover:text-[#FF335F] whitespace-nowrap shrink-0 dark:text-[#EF233C] dark:hover:text-[#FAFAFA]"
+                            className="inline-flex min-h-9 items-center gap-1 font-mono text-xs font-semibold text-[#D91B42] hover:text-[#FF335F] whitespace-nowrap shrink-0 dark:text-[#FF4D6D] dark:hover:text-white"
                           >
                             <span>Launch</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -406,7 +461,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                       </div>
                     </div>
                   </div>
-                </div>
+                </NeonCard>
               );
             })}
           </div>

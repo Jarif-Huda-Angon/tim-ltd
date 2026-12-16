@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Code2 } from 'lucide-react';
 import { OFFICIAL_CHANNELS, TECH_STACK_MATRIX } from '../data/projects';
+import { NeonCard } from './NeonCard';
 
 const PHILOSOPHY_PILLARS = [
   {
@@ -33,7 +34,7 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Engineering Philosophy */}
           <div className="lg:col-span-6">
-            <div className="font-mono text-xs font-medium text-[#FF2A55] dark:text-[#EF233C]">
+            <div className="font-mono text-xs font-medium text-[#D91B42] dark:text-[#EF233C]">
               05. About TIM (The IT Mechanics)
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl dark:text-[#FAFAFA]">
@@ -50,7 +51,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-sm font-semibold text-[#FF2A55] underline decoration-[#FF2A55]/40 underline-offset-4 hover:decoration-[#FF2A55] dark:text-[#EF233C] dark:decoration-[#EF233C]/40 dark:hover:decoration-[#EF233C]"
+                className="font-mono text-sm font-semibold text-[#D91B42] underline decoration-[#FF2A55]/40 underline-offset-4 hover:decoration-[#FF2A55] dark:text-[#FF4D6D] dark:decoration-[#EF233C]/40 dark:hover:decoration-[#EF233C]"
               >
                 {OFFICIAL_CHANNELS.realEstateVerticalDomain}
               </a>
@@ -64,7 +65,7 @@ export const AboutSection: React.FC = () => {
                   className="border-t border-[#F1DCE2] pt-5 dark:border-[#27272A]"
                 >
                   <div className="text-base font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                    <span className="mr-2 font-mono text-xs text-[#FF2A55] dark:text-[#EF233C]">
+                    <span className="mr-2 font-mono text-xs text-[#D91B42] dark:text-[#FF4D6D]">
                       {pillar.index}.
                     </span>
                     {pillar.title}
@@ -81,7 +82,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.githubProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#EBCFD7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#FF2A55] whitespace-nowrap shrink-0 dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#EF233C]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#EBCFD7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:border-[#EF233C]/35 dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#FF4D6D]"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 <span>GitHub: Jarif-Huda-Angon</span>
@@ -92,7 +93,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#FF2A55] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#EF233C]"
+                className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#FF4D6D]"
               >
                 <span>Explore TIM Real Estate Vertical</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -102,9 +103,9 @@ export const AboutSection: React.FC = () => {
 
           {/* Right Column: Clean Tech Stack Matrix */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#EBCFD7] bg-white p-6 shadow-[0_8px_28px_rgba(255,42,85,0.04)] sm:p-8 dark:border-[#27272A] dark:bg-[#111114] dark:shadow-none">
-              <div className="border-b border-[#F1DCE2] pb-4 dark:border-[#27272A]">
-                <div className="font-mono text-xs font-semibold text-[#FF2A55] dark:text-[#EF233C]">
+            <NeonCard className="p-6 sm:p-8">
+              <div className="border-b border-[#F1DCE2] pb-4 dark:border-white/10">
+                <div className="font-mono text-xs font-semibold text-[#D91B42] dark:text-[#FF4D6D]">
                   Production Tech Stack Matrix
                 </div>
                 <h3 className="mt-1 text-xl font-bold tracking-tight text-[#18181B] dark:text-[#FAFAFA]">
@@ -125,7 +126,7 @@ export const AboutSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-[#F1DCE2] pt-5 dark:border-[#27272A]">
+              <div className="mt-8 border-t border-[#F1DCE2] pt-5 dark:border-white/10">
                 <div className="font-mono text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
                   Architecture Selection Principle
                 </div>
@@ -135,7 +136,7 @@ export const AboutSection: React.FC = () => {
                   engines when editorial teams manage high-volume property or B2B product catalogs.
                 </p>
               </div>
-            </div>
+            </NeonCard>
           </div>
         </div>
       </div>

@@ -1,16 +1,18 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { OFFICIAL_CHANNELS } from '../data/projects';
+import { TimLogo } from './TimLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-[#F1DCE2] bg-white py-12 dark:border-[#27272A] dark:bg-[#09090B]">
+    <footer className="border-t border-[#F1DCE2] bg-white py-12 dark:border-[#EF233C]/20 dark:bg-[#09090B]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="sm:col-span-2">
-            <div className="text-base font-extrabold tracking-tight text-[#18181B] dark:text-[#FAFAFA]">
-              TIM / The IT Mechanics
+            <div className="inline-flex items-center gap-2.5 text-base font-extrabold tracking-tight text-[#18181B] dark:text-[#FAFAFA]">
+              <TimLogo size="sm" />
+              <span>TIM / The IT Mechanics</span>
             </div>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-[#52525B] sm:text-sm dark:text-[#A1A1AA]">
               Software engineering agency and SaaS product studio building custom web platforms,

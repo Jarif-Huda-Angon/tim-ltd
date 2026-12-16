@@ -20,24 +20,152 @@
 .tim-grid-surface {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(255, 42, 85, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 42, 85, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 42, 85, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 85, 0.05) 1px, transparent 1px);
 }
 
 .dark .tim-grid-surface {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(239, 35, 60, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 35, 60, 0.055) 1px, transparent 1px);
 }
 
-/* Subtle radial glow accents matching dual-theme color system */
+/* Radial crimson glow accents matching dual-theme color system */
 .tim-hero-glow {
-  background: radial-gradient(650px circle at 50% 0%, rgba(255, 42, 85, 0.10), transparent 72%);
+  background: radial-gradient(720px circle at 50% 0%, rgba(255, 42, 85, 0.12), transparent 72%);
 }
 
 .dark .tim-hero-glow {
-  background: radial-gradient(700px circle at 50% 0%, rgba(239, 35, 60, 0.14), transparent 72%);
+  background:
+    radial-gradient(780px circle at 22% 12%, rgba(239, 35, 60, 0.16), transparent 64%),
+    radial-gradient(640px circle at 78% 18%, rgba(220, 38, 38, 0.18), transparent 68%);
+}
+
+/* Dynamic Black-Red Neon Card Surface & Cursor Spotlight */
+.tim-neon-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #ebcfd7;
+  box-shadow: 0 10px 30px -10px rgba(255, 42, 85, 0.10);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tim-neon-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 42, 85, 0.72);
+  box-shadow: 0 16px 38px -12px rgba(255, 42, 85, 0.22);
+}
+
+.dark .tim-neon-card {
+  background: linear-gradient(155deg, #151519 0%, #0b0b0e 60%, #1b090e 100%);
+  border: 1px solid rgba(239, 35, 60, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(239, 35, 60, 0.06) inset,
+    0 12px 32px -14px rgba(239, 35, 60, 0.28);
+}
+
+.dark .tim-neon-card:hover {
+  border-color: rgba(239, 35, 60, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(239, 35, 60, 0.24) inset,
+    0 0 34px -8px rgba(239, 35, 60, 0.48),
+    0 16px 40px -16px rgba(0, 0, 0, 0.9);
+}
+
+.tim-neon-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 42, 85, 0.10),
+    transparent 65%
+  );
+}
+
+.dark .tim-neon-spotlight {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(239, 35, 60, 0.19),
+    transparent 65%
+  );
+}
+
+.tim-neon-card:hover .tim-neon-spotlight {
+  opacity: 1;
+}
+
+/* Signature Obsidian-Crimson Command Box (stays dark-neon even in light mode for contrast anchor) */
+.tim-command-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #131318 0%, #09090b 58%, #22090f 100%);
+  border: 1px solid rgba(239, 35, 60, 0.45);
+  box-shadow:
+    0 0 42px -12px rgba(239, 35, 60, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.tim-command-box:hover {
+  border-color: rgba(239, 35, 60, 0.85);
+  box-shadow:
+    0 0 54px -10px rgba(239, 35, 60, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Logo Crimson Rim Glow */
+.tim-logo-frame {
+  background: #050507;
+  border: 1px solid rgba(239, 35, 60, 0.55);
+  box-shadow: 0 0 18px -4px rgba(239, 35, 60, 0.55);
+}
+
+/* Animated Signal Flow Packet */
+@keyframes timSignalFlow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(350%);
+    opacity: 0;
+  }
+}
+
+.tim-signal-packet {
+  animation: timSignalFlow 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Continuous Marquee Ribbon */
+@keyframes timMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tim-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: timMarquee 32s linear infinite;
+}
+
+.tim-marquee-wrapper:hover .tim-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,5 +174,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .tim-marquee-track {
+    animation: none;
   }
 }

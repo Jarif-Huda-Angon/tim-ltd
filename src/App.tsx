@@ -10,6 +10,7 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -87,6 +88,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FFF5F7] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#FAFAFA]">
+      <ScrollProgressBar />
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
