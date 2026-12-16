@@ -1,0 +1,6 @@
+{
+  "name": "TIM — The IT Mechanics | AI & Software Engineering Agency",
+  "description": "TIM (The IT Mechanics) engineers custom web platforms, real estate engines, multi-tenant AI CRMs, and cross-platform SaaS products that scale businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

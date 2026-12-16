@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle engineering grid background for hero surface */
+.tim-grid-surface {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 42, 85, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 85, 0.045) 1px, transparent 1px);
+}
+
+.dark .tim-grid-surface {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Subtle radial glow accents matching dual-theme color system */
+.tim-hero-glow {
+  background: radial-gradient(650px circle at 50% 0%, rgba(255, 42, 85, 0.10), transparent 72%);
+}
+
+.dark .tim-hero-glow {
+  background: radial-gradient(700px circle at 50% 0%, rgba(239, 35, 60, 0.14), transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

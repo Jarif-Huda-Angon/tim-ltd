@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIM — The IT Mechanics | AI & Software Engineering Agency</title>
+    <meta
+      name="description"
+      content="TIM (The IT Mechanics) engineers custom web platforms, real estate engines, multi-tenant AI CRMs, and cross-platform SaaS products that scale businesses."
+    />
+    <meta property="og:title" content="TIM — The IT Mechanics | AI & Software Engineering Agency" />
+    <meta
+      property="og:description"
+      content="TIM (The IT Mechanics) engineers custom web platforms, real estate engines, multi-tenant AI CRMs, and cross-platform SaaS products that scale businesses."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tim-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FFF5F7] text-[#18181B] dark:bg-[#09090B] dark:text-[#FAFAFA] antialiased selection:bg-[#FF2A55]/20 selection:text-[#FF2A55] dark:selection:bg-[#EF233C]/25 dark:selection:text-[#FAFAFA]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

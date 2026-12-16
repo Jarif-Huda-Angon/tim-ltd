@@ -1,0 +1,502 @@
+import React from 'react';
+import {
+  Building2,
+  GraduationCap,
+  UtensilsCrossed,
+  Flame,
+  PackageSearch,
+  Sparkles,
+  Dumbbell,
+  Camera,
+  ShieldCheck,
+  Lock,
+  Search,
+  SlidersHorizontal,
+  Check,
+  Clock,
+  Smartphone,
+} from 'lucide-react';
+import { MockupVariant } from '../data/projects';
+
+interface BrowserMockupProps {
+  variant: MockupVariant;
+  domain: string;
+  compact?: boolean;
+}
+
+export const BrowserMockup: React.FC<BrowserMockupProps> = ({
+  variant,
+  domain,
+  compact = false,
+}) => {
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-[#EBCFD7] bg-[#FFF9FA] dark:border-[#27272A] dark:bg-[#0C0C0F] ${
+        compact ? 'h-48' : 'h-56 sm:h-64'
+      } flex flex-col select-none`}
+      aria-hidden="true"
+    >
+      {/* Clean Browser Chrome */}
+      <div className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-[#EBCFD7] bg-[#FFFFFF] px-3 dark:border-[#27272A] dark:bg-[#141418]">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
+          <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
+          <span className="h-2 w-2 rounded-full bg-[#D4D4D8] dark:bg-[#3F3F46]" />
+        </div>
+        <div className="flex min-w-0 max-w-[240px] flex-1 items-center justify-center gap-1.5 rounded border border-[#F1DCE2] bg-[#FFF5F7] px-2.5 py-0.5 font-mono text-[11px] text-[#52525B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">
+          <Lock className="h-2.5 w-2.5 shrink-0 text-[#FF2A55] dark:text-[#EF233C]" />
+          <span className="truncate">{domain}</span>
+        </div>
+        <div className="w-8 shrink-0 text-right font-mono text-[10px] text-[#71717A]">HTTPS</div>
+      </div>
+
+      {/* Domain-Specific Real Project UI Mockup Canvas */}
+      <div className="flex-1 overflow-hidden p-3.5">
+        {variant === 'nelaza-realestate' && (
+          <div className="flex h-full flex-col justify-between gap-2.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <Building2 className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  NELAZA CYPRUS DEVELOPMENTS
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Limassol · Paphos · Larnaca
+              </span>
+            </div>
+
+            {/* Filter Bar */}
+            <div className="grid grid-cols-4 gap-1.5 rounded-lg border border-[#EBCFD7] bg-white p-1.5 font-mono text-[10px] dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="truncate px-1.5 py-1 text-[#18181B] dark:text-[#FAFAFA]">
+                District: Limassol
+              </div>
+              <div className="truncate border-l border-[#F1DCE2] px-1.5 py-1 text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                3+ Bedrooms
+              </div>
+              <div className="truncate border-l border-[#F1DCE2] px-1.5 py-1 text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                Off-Plan / Ready
+              </div>
+              <div className="flex items-center justify-center rounded bg-[#FF2A55] px-1.5 py-1 font-semibold text-white dark:bg-[#EF233C]">
+                Filter (24)
+              </div>
+            </div>
+
+            {/* Listing Grid */}
+            <div className="grid flex-1 grid-cols-2 gap-2.5">
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  <span>SEAFRONT RESIDENCE</span>
+                  <span className="text-[#FF2A55] dark:text-[#EF233C]">READY</span>
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    Amathus Horizon Villas
+                  </div>
+                  <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                    4 Bed · 310 m² · €1,250,000
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  <span>PENTHOUSE SUITE</span>
+                  <span>PHASE II</span>
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    Marina Crest Residences
+                  </div>
+                  <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                    3 Bed · 195 m² · €780,000
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'counselpilot-crm' && (
+          <div className="flex h-full flex-col justify-between gap-2.5">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <GraduationCap className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  CounselPilot Admissions Kanban
+                </span>
+              </div>
+              <div className="flex items-center gap-1 font-mono text-[10px] tabular-nums text-[#FF2A55] dark:text-[#EF233C]">
+                <Clock className="h-3 w-3" />
+                <span>11s Triage · 15m SLA</span>
+              </div>
+            </div>
+
+            <div className="grid flex-1 grid-cols-3 gap-2">
+              <div className="flex flex-col gap-1.5 rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#A1A1AA]">
+                  01. AUTO-QUALIFIED
+                </div>
+                <div className="rounded border border-[#F1DCE2] bg-[#FFF5F7] p-1.5 dark:border-[#27272A] dark:bg-[#09090B]">
+                  <div className="text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    T. Rahman · UK MSc
+                  </div>
+                  <div className="font-mono text-[10px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                    GPA 3.72 · $24k/yr
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5 rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#A1A1AA]">
+                  04. DOC VERIFIED
+                </div>
+                <div className="rounded border border-[#F1DCE2] bg-[#FFF5F7] p-1.5 dark:border-[#27272A] dark:bg-[#09090B]">
+                  <div className="text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    N. Karim · Canada
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                    <Check className="h-2.5 w-2.5" />
+                    <span>IELTS 7.5 + Bank</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5 rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#A1A1AA]">
+                  07. VISA / SHEETS
+                </div>
+                <div className="rounded border border-[#F1DCE2] bg-[#FFF5F7] p-1.5 dark:border-[#27272A] dark:bg-[#09090B]">
+                  <div className="text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    Sheets 2-Way Sync
+                  </div>
+                  <div className="font-mono text-[10px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                    CAS Issued · Synced
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'scholarbridge-ai' && (
+          <div className="flex h-full gap-2.5">
+            {/* Web Professor Matcher */}
+            <div className="flex flex-1 flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <Search className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                  <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                    Professor Outreach CRM
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  Web + Android
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="rounded border border-[#F1DCE2] bg-[#FFF5F7] p-2 dark:border-[#27272A] dark:bg-[#09090B]">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    <span>Prof. M. Lindqvist · ETH Zurich</span>
+                    <span className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                      Lab Fit
+                    </span>
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                    Topic: Distributed ML Systems · Cold Email Drafted
+                  </div>
+                </div>
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  <span>Personalized Thesis Citation Grounding</span>
+                  <span className="font-semibold text-[#18181B] dark:text-[#FAFAFA]">Ready to Send</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Companion Google Play Mobile Frame */}
+            <div className="hidden sm:flex w-28 shrink-0 flex-col justify-between rounded-xl border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="flex items-center justify-between font-mono text-[9px] text-[#52525B] dark:text-[#A1A1AA]">
+                <Smartphone className="h-3 w-3 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span>GOOGLE PLAY</span>
+              </div>
+              <div className="space-y-1">
+                <div className="h-1.5 w-14 rounded bg-[#FF2A55]/80 dark:bg-[#EF233C]" />
+                <div className="text-[10px] font-semibold leading-tight text-[#18181B] dark:text-[#FAFAFA]">
+                  PhD Grants & Replies
+                </div>
+              </div>
+              <div className="rounded bg-[#FFF5F7] px-1.5 py-1 font-mono text-[9px] text-[#52525B] dark:bg-[#09090B] dark:text-[#A1A1AA]">
+                Android Live
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'sesula-hospitality' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <UtensilsCrossed className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  SESULA KALAMAKI · CYPRUS
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Interactive Menu
+              </span>
+            </div>
+            <div className="grid flex-1 grid-cols-2 gap-2">
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <span className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                  CHARCOAL GRILL
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    Handcrafted Kalamaki Platter
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                    Pita · Tzatziki · Oregano Fries · €14.50
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  GUEST ENGAGEMENT
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    Zero-PDF Instant Table & Takeaway UX
+                  </div>
+                  <div className="mt-1 inline-block rounded bg-[#FF2A55] px-2 py-0.5 font-mono text-[10px] font-semibold text-white dark:bg-[#EF233C]">
+                    Reserve / Directions
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'burgerbox-fnb' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <Flame className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  BURGER BOX CYPRUS
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Fast QSR Ordering UX
+              </span>
+            </div>
+            <div className="grid flex-1 grid-cols-3 gap-2">
+              {[
+                { name: 'Double Smash Box', meta: 'Brioche · Aged Cheddar', price: '€10.90' },
+                { name: 'Crispy Chicken Box', meta: 'Spicy Mayo · Slaw', price: '€9.80' },
+                { name: 'Loaded Truffle Fries', meta: 'Parmesan · Herb Aioli', price: '€5.40' },
+              ].map((item) => (
+                <div
+                  key={item.name}
+                  className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]"
+                >
+                  <div className="text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                    {item.name}
+                  </div>
+                  <div>
+                    <div className="font-mono text-[9px] text-[#52525B] dark:text-[#A1A1AA]">
+                      {item.meta}
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] font-semibold tabular-nums text-[#FF2A55] dark:text-[#EF233C]">
+                      {item.price}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {variant === 'foodonline-b2b' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <PackageSearch className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  B2B MULTI-VENDOR F&B PORTAL
+                </span>
+              </div>
+              <div className="flex items-center gap-1 font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                <SlidersHorizontal className="h-3 w-3" />
+                <span>EN / Multi-Locale</span>
+              </div>
+            </div>
+            <div className="grid flex-1 grid-cols-2 gap-2.5">
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                  ITFOODONLINE.COM
+                </div>
+                <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                  Wholesale Specialty Food & HoReCa Distribution Catalog
+                </div>
+                <div className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  Supplier Storefronts · Bulk SKU Inquiry
+                </div>
+              </div>
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                  ALLFOODONLINE.COM/EN
+                </div>
+                <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                  International Multi-Vendor Food & Beverage Marketplace
+                </div>
+                <div className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  Category Taxonomy · Vendor Onboarding
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'project-baba-aim' && (
+          <div className="flex h-full flex-col justify-between gap-2.5">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  AIM + Project BaBa Content Engine
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Zero-Prompt Pipeline
+              </span>
+            </div>
+            <div className="rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                <span className="truncate text-[#52525B] dark:text-[#A1A1AA]">
+                  Input: instagram.com/bistro_limassol
+                </span>
+                <span className="rounded bg-[#FF2A55] px-2 py-0.5 font-semibold text-white dark:bg-[#EF233C]">
+                  Generate Site & Reels
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                  AI-MECHANICS.NET
+                </div>
+                <div className="mt-0.5 text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                  Live Restaurant Site Built from IG Feed
+                </div>
+              </div>
+              <div className="rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]">
+                <div className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  PROJECT-BABA.COM
+                </div>
+                <div className="mt-0.5 text-[11px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                  9:16 Promotional Food Reel Assets
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'draw-gym' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <Dumbbell className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  D-RAW FLOOR COMMAND OS
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Peak-Hour Flow
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-3 dark:border-[#27272A] dark:bg-[#111114]">
+              <div className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                ACTIVE MEMBER DIRECTIVE · 18:00 SLOT
+              </div>
+              <div className="text-sm font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                Chest & Triceps — Station Zone B
+              </div>
+              <div className="flex items-center justify-between font-mono text-[10px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+                <span>4 Compound Sets Assigned</span>
+                <span>Trainer Synced</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'gymflow-ironledger' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <Camera className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  IronLedger Gym CRM (gym-flow)
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Owner · Trainer · Member
+              </span>
+            </div>
+            <div className="grid flex-1 grid-cols-2 gap-2">
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                  GYM OPERATIONS
+                </span>
+                <div className="text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+                  Attendance, Class Bookings & Subscriptions
+                </div>
+              </div>
+              <div className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2.5 dark:border-[#27272A] dark:bg-[#111114]">
+                <span className="font-mono text-[10px] text-[#FF2A55] dark:text-[#EF233C]">
+                  AI MEAL VISION
+                </span>
+                <div className="font-mono text-[11px] font-semibold tabular-nums text-[#18181B] dark:text-[#FAFAFA]">
+                  48g Protein · 55g Carbs · 620 kcal
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'lifeline-corporate' && (
+          <div className="flex h-full flex-col justify-between gap-2">
+            <div className="flex items-center justify-between border-b border-[#F1DCE2] pb-2 dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#FF2A55] dark:text-[#EF233C]" />
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                  LIFELINE GROUP ENTERPRISE PORTAL
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                Multi-Division Web
+              </span>
+            </div>
+            <div className="grid flex-1 grid-cols-3 gap-2">
+              {[
+                { div: '01. Pharma Packaging', desc: 'ISO-grade primary packaging supply' },
+                { div: '02. Agro & Feed', desc: 'National animal nutrition distribution' },
+                { div: '03. Healthcare Ops', desc: 'Clinical & diagnostic solutions' },
+              ].map((d) => (
+                <div
+                  key={d.div}
+                  className="flex flex-col justify-between rounded-lg border border-[#EBCFD7] bg-white p-2 dark:border-[#27272A] dark:bg-[#111114]"
+                >
+                  <div className="font-mono text-[10px] font-semibold text-[#FF2A55] dark:text-[#EF233C]">
+                    {d.div}
+                  </div>
+                  <div className="text-[11px] font-medium leading-snug text-[#18181B] dark:text-[#FAFAFA]">
+                    {d.desc}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
