@@ -28,21 +28,21 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-b border-[#F1DCE2] py-16 md:py-24 dark:border-[#27272A]"
+      className="scroll-mt-16 border-b border-black/[0.07] bg-white py-16 md:py-24 dark:border-white/[0.08] dark:bg-[#101115]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Engineering Philosophy */}
           <div className="lg:col-span-6">
-            <div className="font-mono text-xs font-medium text-[#D91B42] dark:text-[#EF233C]">
+            <div className="text-xs font-semibold tracking-wide text-[#C81E37] dark:text-[#FB566E]">
               05. About TIM (The IT Mechanics)
             </div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl dark:text-[#FAFAFA]">
-              Built for Speed, Architectural Precision & Direct Accountability.
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-4xl dark:text-[#F5F5F7]">
+              Built for Speed, Architectural Precision &amp; Direct Accountability.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
               TIM (The IT Mechanics) operates as both a custom software engineering agency (
-              <span className="font-mono text-sm text-[#18181B] dark:text-[#FAFAFA]">
+              <span className="font-mono text-sm text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {OFFICIAL_CHANNELS.motherAgencyDomain}
               </span>
               ) and the parent product studio behind specialized SaaS platforms and industry
@@ -51,7 +51,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-sm font-semibold text-[#D91B42] underline decoration-[#FF2A55]/40 underline-offset-4 hover:decoration-[#FF2A55] dark:text-[#FF4D6D] dark:decoration-[#EF233C]/40 dark:hover:decoration-[#EF233C]"
+                className="font-mono text-sm font-semibold text-[#C81E37] underline decoration-[#C81E37]/30 underline-offset-4 hover:decoration-[#C81E37] dark:text-[#FB566E] dark:decoration-[#FB566E]/40 dark:hover:decoration-[#FB566E]"
               >
                 {OFFICIAL_CHANNELS.realEstateVerticalDomain}
               </a>
@@ -62,10 +62,10 @@ export const AboutSection: React.FC = () => {
               {PHILOSOPHY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.index}
-                  className="border-t border-[#F1DCE2] pt-5 dark:border-[#27272A]"
+                  className="border-t border-black/[0.07] pt-5 dark:border-white/[0.08]"
                 >
-                  <div className="text-base font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                    <span className="mr-2 font-mono text-xs text-[#D91B42] dark:text-[#FF4D6D]">
+                  <div className="text-base font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <span className="mr-2 font-mono text-xs text-[#C81E37] dark:text-[#FB566E]">
                       {pillar.index}.
                     </span>
                     {pillar.title}
@@ -82,7 +82,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.githubProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#EBCFD7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#FF2A55] hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:border-[#EF233C]/35 dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#EF233C] dark:hover:text-[#FF4D6D]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] px-4 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-black/25 hover:bg-[#EAEAEF] whitespace-nowrap shrink-0 dark:border-white/[0.12] dark:bg-[#14151A] dark:text-[#F5F5F7] dark:hover:border-white/25"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 <span>GitHub: Jarif-Huda-Angon</span>
@@ -93,7 +93,7 @@ export const AboutSection: React.FC = () => {
                 href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#D91B42] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#FF4D6D]"
+                className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#1D1D1F] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
               >
                 <span>Explore TIM Real Estate Vertical</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,19 +104,19 @@ export const AboutSection: React.FC = () => {
           {/* Right Column: Clean Tech Stack Matrix */}
           <div className="lg:col-span-6">
             <NeonCard className="p-6 sm:p-8">
-              <div className="border-b border-[#F1DCE2] pb-4 dark:border-white/10">
-                <div className="font-mono text-xs font-semibold text-[#D91B42] dark:text-[#FF4D6D]">
+              <div className="border-b border-black/[0.07] pb-4 dark:border-white/[0.08]">
+                <div className="text-xs font-semibold text-[#C81E37] dark:text-[#FB566E]">
                   Production Tech Stack Matrix
                 </div>
-                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#18181B] dark:text-[#FAFAFA]">
-                  Core Languages, Frameworks & Automation Infrastructure
+                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  Core Languages, Frameworks &amp; Automation Infrastructure
                 </h3>
               </div>
 
               <div className="mt-6 space-y-6">
                 {TECH_STACK_MATRIX.map((group) => (
                   <div key={group.domain}>
-                    <div className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA]">
+                    <div className="text-xs font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {group.domain}
                     </div>
                     <div className="mt-2 font-mono text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
@@ -126,13 +126,13 @@ export const AboutSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-[#F1DCE2] pt-5 dark:border-white/10">
-                <div className="font-mono text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA]">
+              <div className="mt-8 border-t border-black/[0.07] pt-5 dark:border-white/[0.08]">
+                <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                   Architecture Selection Principle
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
                   We match stack choices to operational maintenance: Next.js/React + PostgreSQL or
-                  Firebase for multi-tenant SaaS & CRMs, and custom WordPress/ACF/WooCommerce
+                  Firebase for multi-tenant SaaS &amp; CRMs, and custom WordPress/ACF/WooCommerce
                   engines when editorial teams manage high-volume property or B2B product catalogs.
                 </p>
               </div>

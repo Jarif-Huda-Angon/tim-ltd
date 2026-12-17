@@ -4,8 +4,10 @@ import { InquiryServiceOption } from './utils/portfolioLogic';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
+import { FlagshipShowcase } from './components/FlagshipShowcase';
 import { CrmSystemsSection } from './components/CrmSystemsSection';
 import { ServicesSection } from './components/ServicesSection';
+import { DeliveryProcessBand } from './components/DeliveryProcessBand';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -20,9 +22,9 @@ export function App() {
         return saved;
       }
     } catch {
-      // Fallback to dark default
+      // Fallback to executive light default
     }
-    return 'dark';
+    return 'light';
   });
 
   const [activeModalProject, setActiveModalProject] = useState<PortfolioProject | null>(
@@ -74,7 +76,7 @@ export function App() {
       mappedService = 'Real Estate Website';
     } else if (project.categories.includes('CRMs')) {
       mappedService = 'Custom CRM';
-    } else if (project.id === 'project-baba-aim') {
+    } else if (project.id === 'aim-mechanics') {
       mappedService = 'AI Automation';
     }
 
@@ -87,7 +89,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF5F7] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#FAFAFA]">
+    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] dark:bg-[#0B0C0F] dark:text-[#F5F5F7]">
       <ScrollProgressBar />
       <Navbar
         theme={theme}
@@ -103,9 +105,13 @@ export function App() {
 
         <PortfolioShowcase onSelectProject={setActiveModalProject} />
 
+        <FlagshipShowcase onSelectProject={setActiveModalProject} />
+
         <CrmSystemsSection onInspectProject={setActiveModalProject} />
 
         <ServicesSection onSelectService={handleSelectService} />
+
+        <DeliveryProcessBand onStartProject={() => scrollToId('contact')} />
 
         <AboutSection />
 

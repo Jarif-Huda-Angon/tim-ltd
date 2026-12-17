@@ -38,6 +38,14 @@ test('all projects in src/data/projects.ts adhere to verified honesty and schema
   const nelaza = PROJECTS.find((p) => p.id === 'nelaza-ltd');
   assert.ok(nelaza?.verticalBadge);
   assert.equal(nelaza?.verticalBadge?.domain, 'realestate.theitmechanics.com');
+
+  const aim = PROJECTS.find((p) => p.id === 'aim-mechanics');
+  assert.ok(aim, 'Expected AIM (AI Mechanics) project entry');
+  assert.equal(aim?.title, 'AIM (AI Mechanics)');
+  assert.equal(aim?.domainDisplay, 'ai-mechanics.net');
+
+  const serialized = JSON.stringify(PROJECTS).toLowerCase();
+  assert.equal(serialized.includes('baba'), false, 'Expected Project BaBa to be removed');
 });
 
 test('filterProjects filters accurately across all category tabs and search terms', () => {

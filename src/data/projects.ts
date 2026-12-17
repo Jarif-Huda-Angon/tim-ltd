@@ -19,7 +19,7 @@ export type MockupVariant =
   | 'burgerbox-fnb'
   | 'foodonline-b2b'
   | 'scholarbridge-ai'
-  | 'project-baba-aim'
+  | 'aim-mechanics'
   | 'draw-gym'
   | 'gymflow-ironledger'
   | 'lifeline-corporate';
@@ -125,8 +125,8 @@ export const ECOSYSTEM_STRIP: EcosystemNode[] = [
     href: '#crm-systems',
   },
   {
-    name: 'Project BaBa & AIM',
-    role: 'AI Restaurant Reel & Web Engine',
+    name: 'AIM (AI Mechanics)',
+    role: 'Zero-Prompt IG-to-Web & AI Content Engine',
     status: 'Live in Production',
     href: '#saas-products',
   },
@@ -468,28 +468,26 @@ export const PROJECTS: PortfolioProject[] = [
     mockupVariant: 'counselpilot-crm',
   },
   {
-    id: 'project-baba-aim',
-    title: 'Project BaBa & AI-Mechanics (AIM)',
-    subtitle: 'AI Restaurant Reel Engine & Zero-Prompt Instagram-to-Web Builder',
-    industry: 'Hospitality AI Marketing & Content Automation',
+    id: 'aim-mechanics',
+    title: 'AIM (AI Mechanics)',
+    subtitle: 'AI Restaurant Engine & Zero-Prompt Instagram-to-Web Builder',
+    industry: 'Hospitality AI Marketing & Web Automation',
     status: 'Live in Production',
     categories: ['SaaS Products', 'Websites'],
     featuredInSaaS: true,
     bentoSpan: 'standard',
-    domainDisplay: 'project-baba.com · ai-mechanics.net',
-    liveUrl: 'https://www.project-baba.com/',
-    secondaryLiveUrl: 'https://www.ai-mechanics.net/',
-    secondaryLiveLabel: 'Launch AI-Mechanics',
+    domainDisplay: 'ai-mechanics.net',
+    liveUrl: 'https://www.ai-mechanics.net/',
     githubUrl: 'https://github.com/Jarif-Huda-Angon/AIM',
     summary:
-      'TIM’s hospitality growth engine: Project BaBa generates promotional food reels and marketing assets, while AI-Mechanics (AIM) transforms any restaurant Instagram URL into a live web presence with zero prompts.',
+      'TIM’s hospitality AI engine: AIM (AI Mechanics) transforms any restaurant Instagram URL into a live, conversion-ready web presence and promotional assets with zero prompt engineering.',
     problem:
-      'Independent restaurants have rich food imagery on Instagram but lack the time, prompt-engineering skill, or budget to produce promotional reels and maintain a standalone website.',
+      'Independent restaurants have rich food photography on Instagram but lack the time, prompt-engineering skill, or budget to build and maintain a standalone high-converting website.',
     solution:
-      'Built an automated AI content and web synthesis pipeline—allowing restaurant owners to paste an Instagram URL on AI-Mechanics for zero-prompt site generation and produce high-converting food reels via Project BaBa.',
+      'Built an automated AI web synthesis pipeline allowing restaurant owners to paste an Instagram URL on AIM (AI Mechanics) for zero-prompt site generation, digital menu extraction, and marketing asset creation.',
     deliverables: [
       'Zero-prompt website synthesis directly from an Instagram profile URL (ai-mechanics.net)',
-      'Automated promotional food reel and hospitality brand asset workflows (project-baba.com)',
+      'Automated hospitality brand asset and promotional content workflows',
       'Production Next.js and React web interfaces tailored for F&B operators',
     ],
     architecture: [
@@ -498,8 +496,8 @@ export const PROJECTS: PortfolioProject[] = [
         spec: 'Next.js App Router engine ingesting social brand signals to assemble responsive web layouts',
       },
       {
-        layer: 'Project BaBa Media Pipeline',
-        spec: 'AI content generation workflow tailored for short-form food reels and menu promotions',
+        layer: 'Hospitality Media Pipeline',
+        spec: 'AI content workflow tailored for structured menus, dish highlights, and brand promotions',
       },
     ],
     techStack: [
@@ -509,7 +507,7 @@ export const PROJECTS: PortfolioProject[] = [
       'AI Media Synthesis',
       'Social Ingestion Pipeline',
     ],
-    mockupVariant: 'project-baba-aim',
+    mockupVariant: 'aim-mechanics',
   },
   {
     id: 'd-raw',
