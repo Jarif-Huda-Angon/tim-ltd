@@ -20,7 +20,7 @@ export const TimLogo: React.FC<TimLogoProps> = ({
       className={`tim-logo-frame inline-flex shrink-0 items-center justify-center overflow-hidden ${SIZE_CLASSES[size]} ${className}`}
     >
       <img
-        src="/assets/aistudio/unnamed_1e4275f0.webp"
+        src={`${import.meta.env.BASE_URL}assets/aistudio/unnamed_1e4275f0.webp`}
         alt="TIM — The IT Mechanics emblem"
         className="h-full w-full object-cover scale-[1.35]"
       />

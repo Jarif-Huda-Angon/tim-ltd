@@ -167,6 +167,31 @@ input[type="range"].tim-range::-moz-range-thumb {
   animation-play-state: paused !important;
 }
 
+/* Full-bleed responsive 16:9 cover for Hero YouTube Video Background */
+#tim-hero-yt-wrap {
+  container-type: size;
+}
+
+#tim-hero-yt-wrap iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78cqh);
+  height: max(100%, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.24);
+  pointer-events: none;
+  border: 0;
+  opacity: 0.72;
+  filter: invert(0.95) hue-rotate(180deg) saturate(1.45) contrast(1.06);
+  mix-blend-mode: multiply;
+}
+
+.dark #tim-hero-yt-wrap iframe {
+  opacity: 0.8;
+  filter: saturate(1.25) contrast(1.08);
+  mix-blend-mode: screen;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

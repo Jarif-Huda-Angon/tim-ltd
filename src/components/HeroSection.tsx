@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { OFFICIAL_CHANNELS } from '../data/projects';
 import { TimLogo } from './TimLogo';
+import { HeroEmberCanvas } from './HeroEmberCanvas';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
@@ -86,25 +87,110 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<OverviewTab>('agency');
   const [activeStep, setActiveStep] = useState<OverviewStep>('01');
+  const [ytPlaying, setYtPlaying] = useState(false);
+  const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const currentOverview = OVERVIEW_DATA[activeTab];
+
+  const ytOrigin =
+    typeof window !== 'undefined' && window.location.origin
+      ? `&origin=${encodeURIComponent(window.location.origin)}`
+      : '';
+
+  const ytEmbedSrc = `https://www.youtube.com/embed/LcF6ut-1M94?autoplay=1&mute=1&loop=1&playlist=LcF6ut-1M94&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1${ytOrigin}`;
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        typeof event.origin !== 'string' ||
+        (!event.origin.includes('youtube.com') && !event.origin.includes('youtube-nocookie.com'))
+      ) {
+        return;
+      }
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (
+          data?.event === 'infoDelivery' &&
+          data?.info &&
+          typeof data.info.playerState === 'number'
+        ) {
+          if (data.info.playerState === 1) {
+            setYtPlaying(true);
+          }
+        } else if (data?.event === 'onStateChange' && data?.info === 1) {
+          setYtPlaying(true);
+        }
+      } catch {
+        // Ignore unrelated postMessage payloads
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
+
+  const handleYtLoad = () => {
+    try {
+      ytIframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: 'listening', id: 'tim-hero-yt' }),
+        '*',
+      );
+    } catch {
+      // Ignore cross-origin postMessage restrictions
+    }
+  };
 
   return (
     <section
       id="top"
-      className="tim-grid-surface tim-hero-ambient relative overflow-hidden border-b border-slate-300/80 pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 dark:border-white/[0.06]"
+      className="tim-grid-surface relative overflow-x-clip border-b border-slate-300/80 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 dark:border-white/[0.06]"
     >
+      {/* Subtle Orange & Sky Radial Glow */}
+      <div aria-hidden="true" className="tim-hero-ambient pointer-events-none absolute inset-0" />
+
+      {/* Full-Bleed Animated Ember Backdrop + Auto-Playing YouTube Video Layer (LcF6ut-1M94) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-x-clip select-none"
+      >
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden lg:static lg:h-full">
+          {/* Guaranteed 60fps TIM Orange Embers & Light-Wave Canvas (Always active on Desktop, Mobile & GitHub Pages) */}
+          <HeroEmberCanvas />
+
+          {/* Live YouTube LcF6ut-1M94 Embed — Fades in cleanly only once PLAYING confirms active playback */}
+          <div
+            id="tim-hero-yt-wrap"
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ${
+              ytPlaying ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <iframe
+              ref={ytIframeRef}
+              onLoad={handleYtLoad}
+              src={ytEmbedSrc}
+              title="The IT Mechanics Hero Background Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="eager"
+              tabIndex={-1}
+            />
+          </div>
+
+          {/* Directional readability soften behind left headline without hiding background motion */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#EDF1F6]/50 via-transparent to-transparent dark:from-[#040507]/50 dark:via-transparent dark:to-transparent" />
+        </div>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Two-Column Hero matching User's First Screenshot Layout in White + TIM Orange */}
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left 6 Cols: Headline, Value Prop, CTAs, Proof Strip */}
-          <div className="flex flex-col justify-between lg:col-span-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left 6 Cols: Open Executive Hero Column matching approved clean layout */}
+          <div className="flex flex-col justify-center lg:col-span-6">
             <div>
-              <p className="font-mono text-xs font-semibold tracking-wide text-[#EA580C] dark:text-[#F97316]">
+              <p className="font-mono text-xs font-semibold tracking-wide text-[#C2410C] dark:text-[#F97316]">
                 theitmechanics.com · AI Automation, Custom Software &amp; Proprietary SaaS Studio
               </p>
 
-              <h1 className="mt-4 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] dark:text-white">
+              <h1 className="mt-4 font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.2rem] dark:text-white">
                 Engineering Intelligent Software &amp; Digital Systems That{' '}
                 <span className="bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#F97316] bg-clip-text text-transparent dark:from-orange-200 dark:via-[#F97316] dark:to-amber-400">
                   Scale Businesses.
@@ -116,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 TIM builds practical, high-performance digital products.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={onExploreWork}
@@ -129,7 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onBookCall}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-display text-sm font-semibold text-slate-900 transition-colors hover:border-[#EA580C] hover:text-[#EA580C] sm:text-base dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white/90 px-6 py-3.5 font-display text-sm font-semibold text-slate-900 shadow-xs backdrop-blur-sm transition-colors hover:border-[#EA580C] hover:text-[#EA580C] sm:text-base dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
                 >
                   <span>Book a Strategy Call</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -137,7 +223,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t border-slate-300/80 pt-5 font-mono text-[11px] text-slate-600 sm:text-xs dark:border-white/10 dark:text-slate-400">
+            <div className="mt-8 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t border-slate-300/80 pt-5 font-mono text-[11px] font-medium text-slate-600 sm:text-xs dark:border-white/12 dark:text-slate-300">
               <span className="whitespace-nowrap">Full-Stack Web &amp; Android</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="whitespace-nowrap">Multi-Tenant AI CRMs</span>
@@ -153,9 +239,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right 6 Cols: Restored Interactive TIM Solution Overview Card */}
+          {/* Right 6 Cols: Interactive TIM Solution Overview Card */}
           <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-300 bg-white p-5 shadow-lg sm:p-7 dark:border-white/[0.12] dark:bg-[#0D111A]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/92 p-5 shadow-xl backdrop-blur-md sm:p-7 dark:border-white/[0.12] dark:bg-[#0D111A]/88">
               {/* Top Card Header */}
               <div>
                 <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/[0.08]">
@@ -306,10 +392,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Clean 4-Metric Verified Studio Strip matching Real Estate Flagship */}
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+        {/* Clean 4-Metric Verified Studio Strip */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-4 shadow-md backdrop-blur-md sm:p-5 dark:border-white/[0.1] dark:bg-[#0D111A]/88">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
               Production Builds
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
@@ -323,8 +409,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-4 shadow-md backdrop-blur-md sm:p-5 dark:border-white/[0.1] dark:bg-[#0D111A]/88">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
               AI Lead Triage
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
@@ -338,8 +424,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-4 shadow-md backdrop-blur-md sm:p-5 dark:border-white/[0.1] dark:bg-[#0D111A]/88">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
               Website Ownership
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
@@ -353,8 +439,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-4 shadow-md backdrop-blur-md sm:p-5 dark:border-white/[0.1] dark:bg-[#0D111A]/88">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
               Delivery Regions
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold text-slate-900 sm:text-2xl dark:text-white">
