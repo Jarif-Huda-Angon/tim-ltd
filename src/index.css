@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -18,91 +18,153 @@
   }
 }
 
-/* Subtle architectural grid background for hero surface */
+/* Crisp Architectural Grid Canvas (White & TIM Orange Branding) */
 .tim-grid-surface {
-  background-color: #FBFBFD;
-  background-size: 48px 48px;
+  background-color: #EDF1F6;
+  background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(29, 29, 31, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 29, 31, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
 }
 
 .dark .tim-grid-surface {
-  background-color: #0B0C0F;
-  background-size: 48px 48px;
+  background-color: #040507;
+  background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
-/* Soft Apple-style ambient wash behind hero headline */
-.tim-hero-glow {
+/* Warm TIM Orange + Sky Ambient Wash behind Hero */
+.tim-hero-ambient {
   background:
-    radial-gradient(860px circle at 18% 8%, rgba(200, 30, 55, 0.045), transparent 62%),
-    radial-gradient(720px circle at 82% 14%, rgba(29, 29, 31, 0.035), transparent 65%);
+    radial-gradient(880px circle at 18% 8%, rgba(234, 88, 12, 0.08), transparent 58%),
+    radial-gradient(760px circle at 84% 12%, rgba(2, 132, 199, 0.07), transparent 62%);
 }
 
-.dark .tim-hero-glow {
+.dark .tim-hero-ambient {
   background:
-    radial-gradient(820px circle at 20% 10%, rgba(225, 29, 72, 0.07), transparent 62%),
-    radial-gradient(680px circle at 80% 16%, rgba(255, 255, 255, 0.03), transparent 65%);
+    radial-gradient(880px circle at 18% 8%, rgba(249, 115, 22, 0.12), transparent 58%),
+    radial-gradient(760px circle at 84% 12%, rgba(56, 189, 248, 0.08), transparent 62%);
 }
 
-/* Executive Studio Surface Card (Apple / Shopify inspired hairline & soft lift) */
-.tim-neon-card {
-  position: relative;
-  overflow: hidden;
+/* Elevated Executive White Card */
+.tim-card {
   background: #FFFFFF;
-  border: 1px solid #E5E5EA;
-  box-shadow: 0 2px 12px -2px rgba(0, 0, 0, 0.04);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.tim-neon-card:hover {
-  transform: translateY(-2px);
-  border-color: #D1D1D6;
-  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.08);
+.tim-card:hover {
+  border-color: rgba(234, 88, 12, 0.45);
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
 }
 
-.dark .tim-neon-card {
-  background: #14151A;
-  border: 1px solid #24262D;
-  box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.45);
+.dark .tim-card {
+  background: #0D111A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65);
 }
 
-.dark .tim-neon-card:hover {
-  border-color: #363944;
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+.dark .tim-card:hover {
+  border-color: rgba(249, 115, 22, 0.45);
 }
 
-/* Executive Featured Display Card (Apple / Shopify Pro showcase card) */
-.tim-command-box {
-  position: relative;
-  overflow: hidden;
-  background: #FFFFFF;
-  border: 1px solid #E5E5EA;
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.07);
+/* Featured TIM Orange Card Highlight */
+.tim-orange-card {
+  background: linear-gradient(180deg, rgba(255, 247, 237, 0.85) 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(234, 88, 12, 0.55);
+  box-shadow: 0 14px 34px -14px rgba(234, 88, 12, 0.22);
 }
 
-.dark .tim-command-box {
-  background: #14151A;
-  border: 1px solid #24262D;
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+.dark .tim-orange-card {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.12) 0%, #0D111A 100%);
+  border: 1.5px solid rgba(249, 115, 22, 0.55);
+  box-shadow: 0 14px 34px -14px rgba(249, 115, 22, 0.25);
 }
 
-/* Clean Studio Logo Frame */
+/* Crisp Brand Emblem Frame matching Real Estate Flagship */
 .tim-logo-frame {
-  background: #111113;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  background: #040507;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
 .dark .tim-logo-frame {
-  background: #0B0C0F;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  background: #040507;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* TIM Orange Range Slider */
+input[type="range"].tim-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  outline: none;
+}
+
+.dark input[type="range"].tim-range {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].tim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #EA580C;
+  border: 2.5px solid #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.45);
+}
+
+.dark input[type="range"].tim-range::-webkit-slider-thumb {
+  background: #F97316;
+  border-color: #040507;
+}
+
+input[type="range"].tim-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #EA580C;
+  border: 2.5px solid #FFFFFF;
+  cursor: pointer;
+}
+
+/* Smooth AI Reel Motion */
+@keyframes timKenBurns {
+  0% { transform: scale(1) translate(0%, 0%); }
+  50% { transform: scale(1.09) translate(-1.8%, -1%); }
+  100% { transform: scale(1) translate(0%, 0%); }
+}
+
+@keyframes timLightSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  25% { opacity: 0.22; }
+  55% { opacity: 0.08; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+
+.tim-ai-motion {
+  animation: timKenBurns 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tim-ai-sweep {
+  animation: timLightSweep 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.tim-ai-motion-paused,
+.tim-ai-motion-paused .tim-ai-sweep {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

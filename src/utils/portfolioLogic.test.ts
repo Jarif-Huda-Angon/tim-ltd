@@ -10,6 +10,8 @@ import {
   countProjectsByTab,
   validateInquiryForm,
   createInquirySubmission,
+  formatOfferPrice,
+  calculateMissedRevenueRecovery,
 } from './portfolioLogic';
 
 const ALLOWED_STATUSES: ProjectStatus[] = [
@@ -116,4 +118,14 @@ test('createInquirySubmission trims fields and assigns deterministic TIM referen
   assert.equal(record.name, 'Elena Georgiou');
   assert.equal(record.email, 'elena@cyprusestates.com');
   assert.equal(record.submittedAtIso, '2026-12-16T08:30:00.000Z');
+});
+
+test('formatOfferPrice and calculateMissedRevenueRecovery compute accurate business figures', () => {
+  assert.equal(formatOfferPrice(299, 'EUR'), '€299');
+  assert.equal(formatOfferPrice(299, 'USD'), '$330');
+  assert.equal(formatOfferPrice(1200, 'EUR'), '€1,200');
+
+  const roi = calculateMissedRevenueRecovery(12000, 45, 35);
+  assert.equal(roi.extraDealsPerMonth, 1.6);
+  assert.equal(roi.annualRecoverableEur, 226800);
 });

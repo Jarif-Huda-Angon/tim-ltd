@@ -1,117 +1,116 @@
-import React, { useMemo, useState } from 'react';
-import {
-  ArrowUpRight,
-  Search,
-  Layers,
-  Code2,
-  X,
-  Monitor,
-  Cpu,
-  Check,
-} from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   FILTER_TABS,
   FilterTab,
   PROJECTS,
   PortfolioProject,
 } from '../data/projects';
-import {
-  countProjectsByTab,
-  filterProjects,
-} from '../utils/portfolioLogic';
-import { BrowserMockup } from './BrowserMockup';
-import { NeonCard } from './NeonCard';
+import { countProjectsByTab, filterProjects } from '../utils/portfolioLogic';
+import { BrowserMockup, MobileMockupFrame } from './BrowserMockup';
 
 interface PortfolioShowcaseProps {
-  onSelectProject: (project: PortfolioProject) => void;
+  selectedProjectId: string | null;
+  onSelectProjectModal: (project: PortfolioProject) => void;
 }
 
 export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
-  onSelectProject,
+  selectedProjectId,
+  onSelectProjectModal,
 }) => {
-  const [activeTab, setActiveTab] = useState<FilterTab>('Case Studies');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [cardDisplayMode, setCardDisplayMode] = useState<'preview' | 'architecture'>('preview');
+  const [activeTab, setActiveTab] = useState<FilterTab>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeId, setActiveId] = useState<string>(PROJECTS[0].id);
 
   const filteredProjects = useMemo(
     () => filterProjects(PROJECTS, activeTab, searchQuery),
     [activeTab, searchQuery]
   );
 
+  // Sync external deep-link jumps from Offer "Proof" buttons
+  useEffect(() => {
+    if (selectedProjectId) {
+      setActiveTab('All');
+      setSearchQuery('');
+      setActiveId(selectedProjectId);
+    }
+  }, [selectedProjectId]);
+
+  const activeProject =
+    filteredProjects.find((p) => p.id === activeId) ||
+    filteredProjects[0] ||
+    PROJECTS[0];
+
   return (
     <section
       id="case-studies"
-      className="scroll-mt-16 border-b border-black/[0.07] bg-[#F5F5F7] py-16 md:py-24 dark:border-white/[0.08] dark:bg-[#0B0C0F]"
+      className="scroll-mt-20 border-b border-slate-300/80 bg-white py-16 lg:py-22 dark:border-white/[0.06] dark:bg-[#040507]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header + Filter Controls */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold tracking-wide text-[#C81E37] dark:text-[#FB566E]">
-              01. Client Proof &amp; Verified Production Systems
-            </div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-4xl dark:text-[#F5F5F7]">
-              Featured Case Studies &amp; Deployed Platforms
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-              Every system below is a verified deployment or active build—complete with real
-              deployment status, architectural problem-solution breakdown, and live links.
+          <div className="max-w-xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-[#F97316]">
+              03. Production Portfolio &amp; SaaS Ecosystem
             </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              Websites, CRMs &amp; SaaS in Live Production
+            </h2>
           </div>
 
-          {/* Search Input & Card View Toggle */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <div className="inline-flex rounded-xl border border-black/[0.09] bg-white p-1 dark:border-white/[0.1] dark:bg-[#14151A]">
-              <button
-                type="button"
-                onClick={() => setCardDisplayMode('preview')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  cardDisplayMode === 'preview'
-                    ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]'
-                    : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]'
-                }`}
-              >
-                <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>UI Preview</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCardDisplayMode('architecture')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  cardDisplayMode === 'architecture'
-                    ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]'
-                    : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]'
-                }`}
-              >
-                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Architecture</span>
-              </button>
-            </div>
+          <div className="flex flex-col items-start gap-3.5 lg:items-end">
+            <p className="max-w-md text-sm leading-relaxed text-slate-600 lg:text-right dark:text-slate-300">
+              Engineered in-house by TIM. Select any deployment below to inspect its desktop and mobile interface or launch the live product.
+            </p>
 
-            <div className="w-full sm:w-64">
-              <label htmlFor="portfolio-search" className="sr-only">
-                Filter projects by keyword, industry, or tech stack
-              </label>
+            {/* Interactive Category Buttons + Search */}
+            <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+              <div
+                role="group"
+                aria-label="Filter projects by category"
+                className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-[#EDF1F6] p-1 dark:border-white/10 dark:bg-[#0D111A]"
+              >
+                {FILTER_TABS.map((tab) => {
+                  const count = countProjectsByTab(PROJECTS, tab);
+                  const isActive = activeTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setActiveTab(tab)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? 'bg-[#EA580C] text-white shadow-xs dark:bg-[#F97316]'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      }`}
+                    >
+                      {tab} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6E6E73] dark:text-[#A1A1AA]"
+                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
                   aria-hidden="true"
                 />
                 <input
-                  id="portfolio-search"
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search stack, Cyprus, CRM..."
-                  className="h-10 w-full rounded-xl border border-black/[0.09] bg-white pr-8 pl-9 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:border-[#1D1D1F] focus:outline-none dark:border-white/[0.1] dark:bg-[#14151A] dark:text-[#F5F5F7] dark:focus:border-white/40"
+                  placeholder="Filter stack..."
+                  aria-label="Filter TIM projects"
+                  className="w-40 rounded-xl border border-slate-300 bg-[#F8FAFC] py-2 pr-7 pl-8 text-xs text-slate-900 placeholder-slate-400 focus:border-[#EA580C] focus:outline-none sm:w-44 dark:border-white/[0.12] dark:bg-[#0D111A] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#F97316]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    aria-label="Clear project search"
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
+                    aria-label="Clear filter"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
@@ -119,57 +118,11 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
           </div>
         </div>
 
-        {/* Interactive Category Filter Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-black/[0.08] bg-white p-1.5 dark:border-white/[0.09] dark:bg-[#14151A]"
-          >
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeTab === tab;
-              const count = countProjectsByTab(PROJECTS, tab);
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] ${
-                    isActive
-                      ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]'
-                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  <span>{tab}</span>
-                  <span
-                    className={`font-mono text-[11px] tabular-nums ${
-                      isActive
-                        ? 'text-white/80 dark:text-[#1D1D1F]/70'
-                        : 'text-[#8E8E93] dark:text-[#71717A]'
-                    }`}
-                  >
-                    ({count})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="text-xs font-medium tabular-nums text-[#6E6E73] dark:text-[#A1A1AA]">
-            Showing {filteredProjects.length} of {PROJECTS.length} verified systems
-          </div>
-        </div>
-
-        {/* Empty State */}
+        {/* Empty State or Split Interactive Showcase */}
         {filteredProjects.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-black/[0.08] bg-white p-10 text-center dark:border-white/[0.09] dark:bg-[#14151A]">
-            <p className="text-base font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-              No systems matched “{searchQuery}” in {activeTab}.
-            </p>
-            <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-              Reset the filter to explore all verified case studies, CRMs, and SaaS platforms.
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-[#F8FAFC] p-12 text-center dark:border-white/[0.15] dark:bg-[#0D111A]">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              No matching TIM builds found for “{searchQuery}”.
             </p>
             <button
               type="button"
@@ -177,170 +130,137 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                 setActiveTab('All');
                 setSearchQuery('');
               }}
-              className="mt-4 inline-flex min-h-10 items-center rounded-full bg-[#1D1D1F] px-5 py-2 text-xs font-semibold text-white hover:bg-black dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
+              className="mt-4 rounded-xl bg-[#EA580C] px-5 py-2 text-xs font-semibold text-white dark:bg-[#F97316]"
             >
-              Reset Filters
+              Reset filter
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {filteredProjects.map((project, index) => {
-              const isHeroCard =
-                index === 0 && !searchQuery && filteredProjects.length % 2 === 1;
-              return (
-                <NeonCard
-                  key={project.id}
-                  as="article"
-                  className={`group p-6 sm:p-7 ${isHeroCard ? 'lg:col-span-2' : ''}`}
-                >
-                  <div>
-                    {/* Clean Unboxed Metadata Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex flex-wrap items-center gap-2 text-[#6E6E73] dark:text-[#A1A1AA]">
-                        <span>{project.industry}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                          {project.status}
-                        </span>
-                      </div>
+          <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[380px_1fr] lg:gap-10">
+            {/* Left Rail: Interactive Project Rows + Active Summary Card */}
+            <div className="flex flex-col">
+              <div className="divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
+                {filteredProjects.map((project) => {
+                  const isSelected = project.id === activeProject.id;
+                  const conciseIndustry = project.industry
+                    .split('(')[0]
+                    .split('·')[0]
+                    .split(',')[0]
+                    .replace(' & Property Development', '')
+                    .replace(' & Admissions', '')
+                    .replace(' & Academic Research SaaS', '')
+                    .replace(' & Web Automation', '')
+                    .replace(' & Gym Operations', '')
+                    .replace(' & Multi-Role CRM', '')
+                    .replace(' B2B Marketplaces', ' B2B')
+                    .trim();
 
-                      {project.verticalBadge && (
-                        <a
-                          href={project.verticalBadge.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#1D1D1F] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#C81E37] hover:decoration-[#C81E37] dark:text-[#F5F5F7] dark:decoration-white/25 dark:hover:text-[#FB566E]"
-                        >
-                          <span>{project.verticalBadge.domain}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <div className="mt-3">
-                      <h3 className="text-xl font-bold tracking-tight text-[#1D1D1F] sm:text-2xl dark:text-[#F5F5F7]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Dynamic Mode: UI Preview vs Architecture Layers */}
-                    {cardDisplayMode === 'preview' ? (
-                      <div className="mt-5">
-                        <BrowserMockup
-                          variant={project.mockupVariant}
-                          domain={project.domainDisplay}
-                        />
-                      </div>
-                    ) : (
-                      <div className="mt-5 rounded-xl border border-black/[0.07] bg-[#FBFBFD] p-4 dark:border-white/[0.08] dark:bg-[#0E0F13]">
-                        <div className="text-xs font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                          System Architecture Blueprint
-                        </div>
-                        <div className="mt-3 divide-y divide-black/[0.06] dark:divide-white/[0.08]">
-                          {project.architecture.map((layer) => (
-                            <div
-                              key={layer.layer}
-                              className="flex flex-col gap-1 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                            >
-                              <span className="font-mono text-xs font-semibold text-[#1D1D1F] shrink-0 dark:text-[#F5F5F7]">
-                                {layer.layer}
-                              </span>
-                              <span className="text-xs text-[#52525B] sm:text-right dark:text-[#A1A1AA]">
-                                {layer.spec}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Clean Scannable Summary + Top Deliverables */}
-                    <div className="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-                      <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                        {project.summary}
-                      </p>
-                      <ul className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {project.deliverables.slice(0, 2).map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs leading-snug text-[#1D1D1F] dark:text-[#E4E4E7]"
-                          >
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C81E37] dark:text-[#FB566E]"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Tech Stack & Action Row */}
-                  <div className="mt-6 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-                    <div className="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1AA]">
-                      {project.techStack.join(' · ')}
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        aria-label={`Inspect architecture for ${project.title}`}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] px-4 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-black/25 hover:bg-[#EAEAEF] whitespace-nowrap shrink-0 dark:border-white/[0.12] dark:bg-[#1C1E26] dark:text-[#F5F5F7] dark:hover:border-white/30"
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => setActiveId(project.id)}
+                      className={`group flex w-full items-baseline justify-between gap-3 px-2 py-3 text-left transition-colors ${
+                        isSelected
+                          ? 'bg-[#FFF7ED] text-[#C2410C] dark:bg-[#F97316]/12 dark:text-[#FB923C]'
+                          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.03] dark:hover:text-white'
+                      }`}
+                    >
+                      <span
+                        className={`truncate font-display text-sm font-semibold tracking-tight ${
+                          isSelected
+                            ? 'text-[#C2410C] dark:text-[#F97316]'
+                            : 'text-slate-800 dark:text-slate-200'
+                        }`}
                       >
-                        <Layers className="h-3.5 w-3.5 text-[#C81E37] dark:text-[#FB566E]" aria-hidden="true" />
-                        <span>Case Study &amp; Specs</span>
-                      </button>
+                        {project.title}
+                      </span>
+                      <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        {conciseIndustry}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                      <div className="flex flex-wrap items-center gap-3.5">
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${project.title} source repository on GitHub`}
-                            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#1D1D1F] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
-                          >
-                            <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>GitHub</span>
-                          </a>
-                        )}
+              {/* Active Project Summary Card */}
+              <div className="mt-6 rounded-2xl border border-slate-300 bg-[#F8FAFC] p-5 dark:border-white/[0.1] dark:bg-[#0D111A]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  <span className="font-semibold text-[#EA580C] dark:text-[#F97316]">
+                    {activeProject.status}
+                  </span>
+                  <span aria-hidden="true" className="text-slate-400">·</span>
+                  <span className="text-slate-600 dark:text-slate-400">
+                    {activeProject.domainDisplay}
+                  </span>
+                </div>
 
-                        {project.secondaryLiveUrl && (
-                          <a
-                            href={project.secondaryLiveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#1D1D1F] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
-                          >
-                            <span>{project.secondaryLiveLabel || 'Secondary Portal'}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        )}
+                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {activeProject.summary}
+                </p>
 
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open live deployment for ${project.title}`}
-                            className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-[#1D1D1F] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#C81E37] hover:decoration-[#C81E37] whitespace-nowrap shrink-0 dark:text-[#F5F5F7] dark:decoration-white/25 dark:hover:text-[#FB566E]"
-                          >
-                            <span>Live System</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </NeonCard>
-              );
-            })}
+                {activeProject.verticalBadge && (
+                  <a
+                    href={activeProject.verticalBadge.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0284C7] hover:underline dark:text-[#38BDF8]"
+                  >
+                    <span>{activeProject.verticalBadge.label}</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  {activeProject.liveUrl && (
+                    <a
+                      href={activeProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#C2410C] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:hover:bg-orange-500"
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectProjectModal(activeProject)}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#EA580C] hover:text-[#EA580C] whitespace-nowrap shrink-0 dark:border-white/[0.15] dark:bg-black/40 dark:text-white dark:hover:border-[#F97316]"
+                  >
+                    <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Architecture Spec</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 1fr: Dual-Device Preview Stage (Desktop Browser + Overlapping Docked Mobile Phone) */}
+            <div className="relative pb-6 sm:pr-6">
+              <BrowserMockup
+                variant={activeProject.mockupVariant}
+                domain={activeProject.domainDisplay}
+                tall
+              />
+
+              {/* Overlapping Docked Smartphone Frame */}
+              <div className="pointer-events-none absolute right-0 -bottom-1 hidden sm:block">
+                <MobileMockupFrame
+                  variant={activeProject.mockupVariant}
+                  title={activeProject.title}
+                />
+              </div>
+
+              {/* Clean Unboxed Stack Metadata Below Device Stage */}
+              <div className="mt-5 font-mono text-xs text-slate-600 sm:pr-40 dark:text-slate-400">
+                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  Stack:{' '}
+                </span>
+                {activeProject.techStack.join(' · ')}
+              </div>
+            </div>
           </div>
         )}
       </div>

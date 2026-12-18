@@ -4,34 +4,33 @@ export const ScrollProgressBar: React.FC = () => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const updateProgress = () => {
-      const doc = document.documentElement;
-      const totalScrollable = doc.scrollHeight - window.innerHeight;
-      if (totalScrollable <= 0) {
+    const handleScroll = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
         setProgress(0);
         return;
       }
-      const ratio = Math.min(1, Math.max(0, window.scrollY / totalScrollable));
-      setProgress(ratio);
+      const pct = Math.min(
+        100,
+        Math.max(0, (window.scrollY / docHeight) * 100)
+      );
+      setProgress(pct);
     };
 
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <div
+      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] bg-transparent"
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full origin-left bg-[#1D1D1F] dark:bg-[#F5F5F7]"
-        style={{ transform: `scaleX(${progress})` }}
+        className="h-full bg-[#EA580C] transition-[width] duration-75 dark:bg-[#F97316]"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

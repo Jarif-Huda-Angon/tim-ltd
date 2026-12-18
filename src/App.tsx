@@ -3,35 +3,35 @@ import { PortfolioProject } from './data/projects';
 import { InquiryServiceOption } from './utils/portfolioLogic';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { RealEstateGrowthLab } from './components/RealEstateGrowthLab';
+import { OffersAndRoiSection } from './components/OffersAndRoiSection';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
-import { FlagshipShowcase } from './components/FlagshipShowcase';
-import { CrmSystemsSection } from './components/CrmSystemsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { DeliveryProcessBand } from './components/DeliveryProcessBand';
-import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try {
-      const saved = localStorage.getItem('tim-theme');
-      if (saved === 'light' || saved === 'dark') {
-        return saved;
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem('tim-theme') === 'dark' ? 'dark' : 'light';
+      } catch {
+        return 'light';
       }
-    } catch {
-      // Fallback to executive light default
     }
     return 'light';
   });
 
-  const [activeModalProject, setActiveModalProject] = useState<PortfolioProject | null>(
+  const [activeModalProject, setActiveModalProject] =
+    useState<PortfolioProject | null>(null);
+  const [showcaseProjectId, setShowcaseProjectId] = useState<string | null>(
     null
   );
   const [selectedService, setSelectedService] =
-    useState<InquiryServiceOption>('Custom CRM');
+    useState<InquiryServiceOption>('Custom Web Platform');
   const [prefilledNote, setPrefilledNote] = useState<string>('');
 
   useEffect(() => {
@@ -44,9 +44,13 @@ export function App() {
     try {
       localStorage.setItem('tim-theme', theme);
     } catch {
-      // Ignore storage errors in sandboxed iframes
+      // Ignore storage access errors in restricted iframes
     }
   }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const scrollToId = (id: string) => {
     const target = document.getElementById(id);
@@ -55,8 +59,11 @@ export function App() {
     }
   };
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const handleJumpToProof = (projectId?: string) => {
+    if (projectId) {
+      setShowcaseProjectId(projectId);
+    }
+    scrollToId('case-studies');
   };
 
   const handleSelectService = (
@@ -71,13 +78,15 @@ export function App() {
   };
 
   const handleInquireSimilarProject = (project: PortfolioProject) => {
-    let mappedService: InquiryServiceOption = 'Mobile/Web App';
+    let mappedService: InquiryServiceOption = 'Custom Web Platform';
     if (project.id === 'nelaza-ltd') {
-      mappedService = 'Real Estate Website';
+      mappedService = 'Real Estate Vertical';
     } else if (project.categories.includes('CRMs')) {
       mappedService = 'Custom CRM';
     } else if (project.id === 'aim-mechanics') {
       mappedService = 'AI Automation';
+    } else if (project.categories.includes('SaaS Products')) {
+      mappedService = 'Mobile/Web App';
     }
 
     setActiveModalProject(null);
@@ -89,11 +98,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] dark:bg-[#0B0C0F] dark:text-[#F5F5F7]">
+    <div className="min-h-screen bg-[#EDF1F6] text-slate-900 dark:bg-[#040507] dark:text-slate-100">
       <ScrollProgressBar />
       <Navbar
         theme={theme}
-        onToggleTheme={handleToggleTheme}
+        onToggleTheme={toggleTheme}
         onStartProject={() => scrollToId('contact')}
       />
 
@@ -101,19 +110,24 @@ export function App() {
         <HeroSection
           onExploreWork={() => scrollToId('case-studies')}
           onBookCall={() => scrollToId('contact')}
+          onInspectStack={() => scrollToId('services')}
         />
 
-        <PortfolioShowcase onSelectProject={setActiveModalProject} />
+        <RealEstateGrowthLab onBookDemo={() => scrollToId('contact')} />
 
-        <FlagshipShowcase onSelectProject={setActiveModalProject} />
+        <OffersAndRoiSection
+          onSelectOffer={handleSelectService}
+          onJumpToProof={handleJumpToProof}
+        />
 
-        <CrmSystemsSection onInspectProject={setActiveModalProject} />
+        <PortfolioShowcase
+          selectedProjectId={showcaseProjectId}
+          onSelectProjectModal={setActiveModalProject}
+        />
 
         <ServicesSection onSelectService={handleSelectService} />
 
         <DeliveryProcessBand onStartProject={() => scrollToId('contact')} />
-
-        <AboutSection />
 
         <ContactSection
           selectedService={selectedService}

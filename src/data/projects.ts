@@ -754,11 +754,15 @@ export const CRM_BLUEPRINTS: CrmSystemBlueprint[] = [
 export const CORE_SERVICES: ServiceOffering[] = [
   {
     index: '01',
-    title: 'Custom Web & Real Estate Platforms',
+    title: 'Custom Web Platforms & Marketplaces',
     outcome:
-      'High-converting property engines, multi-vendor B2B portals, and brand flagships engineered for fast load times and qualified buyer inquiries.',
-    deliverables: ['Custom property listing & filter engines', 'B2B multi-vendor catalogs', 'Dedicated vertical: realestate.theitmechanics.com'],
-    targetAnchor: 'Real Estate Website',
+      'High-converting B2B portals, hospitality flagships, corporate architectures, and specialized industry web engines engineered for speed and conversion.',
+    deliverables: [
+      'B2B multi-vendor portals (ITFoodOnline, AllFoodOnline)',
+      'Hospitality & corporate sites (Sesula, Burger Box, Lifeline)',
+      'Real estate vertical engines (realestate.theitmechanics.com)',
+    ],
+    targetAnchor: 'Custom Web Platform',
   },
   {
     index: '02',
@@ -798,7 +802,7 @@ export const CORE_SERVICES: ServiceOffering[] = [
     outcome:
       'High-contrast interfaces designed around buyer decision speed—eliminating PDF friction, slow menus, and multi-step form abandonment.',
     deliverables: ['Interactive browser & mobile prototypes', 'Sub-15s lead qualification flows', 'WCAG-compliant dual-theme design systems'],
-    targetAnchor: 'Real Estate Website',
+    targetAnchor: 'Custom Web Platform',
   },
   {
     index: '07',
@@ -824,7 +828,7 @@ export const TECH_STACK_MATRIX: TechStackGroup[] = [
     technologies: ['React 19', 'Next.js (App Router)', 'TypeScript', 'Tailwind CSS', 'Vite'],
   },
   {
-    domain: 'CMS, Commerce & Real Estate Engines',
+    domain: 'CMS, Marketplaces & Vertical Portals',
     technologies: ['WordPress Custom Architecture', 'ACF Pro', 'WooCommerce', 'Multi-Vendor B2B Portals'],
   },
   {

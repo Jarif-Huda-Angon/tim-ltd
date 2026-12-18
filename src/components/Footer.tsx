@@ -1,132 +1,131 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { OFFICIAL_CHANNELS } from '../data/projects';
 import { TimLogo } from './TimLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-black/[0.07] bg-white py-12 dark:border-white/[0.08] dark:bg-[#101115]">
+    <footer className="border-t border-slate-300 bg-[#E2E8F0] py-12 dark:border-white/[0.08] dark:bg-[#040507]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div className="sm:col-span-2">
-            <div className="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <div className="flex flex-col justify-between gap-8 pb-8 md:flex-row md:items-start">
+          <div className="max-w-sm">
+            <div className="flex items-center gap-3">
               <TimLogo size="sm" />
-              <span>TIM · The IT Mechanics</span>
+              <div>
+                <div className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                  The IT Mechanics T.I.M.
+                </div>
+                <div className="font-mono text-[11px] font-semibold text-[#EA580C] dark:text-[#F97316]">
+                  Think || Innovate || Make Impact
+                </div>
+              </div>
             </div>
-            <p className="mt-2.5 max-w-md text-xs leading-relaxed text-[#52525B] sm:text-sm dark:text-[#A1A1AA]">
-              Software engineering agency and SaaS product studio building custom web platforms,
-              real estate engines, multi-tenant AI CRMs, and cross-platform mobile applications.
+            <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Engineering custom web platforms, B2B marketplaces, AI automation workflows, multi-tenant CRMs, and proprietary SaaS products.
             </p>
-            <div className="mt-4 font-mono text-xs text-[#6E6E73] dark:text-[#A1A1AA]">
-              {OFFICIAL_CHANNELS.motherAgencyDomain} · {OFFICIAL_CHANNELS.realEstateVerticalDomain}
-            </div>
           </div>
 
-          {/* Navigation Mirror */}
-          <div>
-            <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Architecture &amp; Work
+          <div className="flex flex-wrap gap-x-12 gap-y-6 text-xs">
+            <div className="flex flex-col gap-2.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                Navigate
+              </span>
+              <a href="#ai-demo" className="text-slate-600 hover:text-[#EA580C] dark:text-slate-400 dark:hover:text-[#F97316]">
+                AI Media Studio
+              </a>
+              <a href="#offers" className="text-slate-600 hover:text-[#EA580C] dark:text-slate-400 dark:hover:text-[#F97316]">
+                Offers &amp; ROI
+              </a>
+              <a href="#case-studies" className="text-slate-600 hover:text-[#EA580C] dark:text-slate-400 dark:hover:text-[#F97316]">
+                Work &amp; Case Studies
+              </a>
+              <a href="#services" className="text-slate-600 hover:text-[#EA580C] dark:text-slate-400 dark:hover:text-[#F97316]">
+                Services
+              </a>
             </div>
-            <ul className="mt-3 space-y-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-              <li>
-                <a href="#case-studies" className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">
-                  Work &amp; Case Studies
-                </a>
-              </li>
-              <li>
-                <a href="#saas-products" className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">
-                  Proprietary SaaS Products
-                </a>
-              </li>
-              <li>
-                <a href="#crm-systems" className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">
-                  CRM &amp; Internal Systems
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">
-                  Core Engineering Services
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">
-                  Start a Project
-                </a>
-              </li>
-            </ul>
-          </div>
 
-          {/* Ecosystem & Profiles */}
-          <div>
-            <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Ecosystem &amp; Verified Links
+            <div className="flex flex-col gap-2.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                Ecosystem
+              </span>
+              <a
+                href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#EA580C] hover:underline dark:text-[#F97316]"
+              >
+                TIM Real Estate Vertical
+              </a>
+              <a
+                href="https://www.ai-mechanics.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                AIM (AI Mechanics)
+              </a>
+              <a
+                href="https://counselpilot.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                CounselPilot CRM
+              </a>
+              <a
+                href="https://scholarbridge.jaarif.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                ScholarBridge
+              </a>
             </div>
-            <ul className="mt-3 space-y-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-              <li>
-                <a
-                  href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
-                >
-                  <span>TIM Real Estate</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://scholarbridge.jaarif.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
-                >
-                  <span>ScholarBridge</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://counselpilot.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
-                >
-                  <span>CounselPilot CRM</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={OFFICIAL_CHANNELS.githubReposUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
-                >
-                  <span>GitHub Repositories</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={OFFICIAL_CHANNELS.founderPortfolioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
-                >
-                  <span>Founder Research &amp; Lab (jaarif.com)</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </li>
-            </ul>
+
+            <div className="flex flex-col gap-2.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                Official
+              </span>
+              <a
+                href={OFFICIAL_CHANNELS.githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                GitHub
+              </a>
+              <a
+                href={OFFICIAL_CHANNELS.linkedInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={OFFICIAL_CHANNELS.founderPortfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                jaarif.com
+              </a>
+              <a
+                href={`mailto:${OFFICIAL_CHANNELS.contactEmail}`}
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                {OFFICIAL_CHANNELS.contactEmail}
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-black/[0.07] pt-6 text-xs text-[#6E6E73] sm:flex-row sm:items-center dark:border-white/[0.08] dark:text-[#A1A1AA]">
-          <p>© {new Date().getFullYear()} TIM (The IT Mechanics). All rights reserved.</p>
-          <p className="font-mono text-[11px]">
-            Engineered with React, TypeScript &amp; Tailwind CSS
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-300/80 pt-6 text-xs text-slate-600 dark:border-white/[0.08] dark:text-slate-400">
+          <span>
+            © {new Date().getFullYear()} TIM — The IT Mechanics ({OFFICIAL_CHANNELS.motherAgencyDomain})
+          </span>
+          <span className="font-mono">
+            Engineered in-house · Custom Web, SaaS, AI &amp; CRMs
+          </span>
         </div>
       </div>
     </footer>

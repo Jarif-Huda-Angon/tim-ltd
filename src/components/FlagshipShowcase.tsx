@@ -49,19 +49,19 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
   return (
     <section
       id="saas-products"
-      className="scroll-mt-16 border-b border-black/[0.07] bg-white py-16 md:py-24 dark:border-white/[0.08] dark:bg-[#101115]"
+      className="scroll-mt-16 border-b border-black/[0.07] bg-white py-16 md:py-24 dark:border-white/[0.08] dark:bg-[#131C2E]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <div className="text-xs font-semibold tracking-wide text-[#C81E37] dark:text-[#FB566E]">
+            <div className="text-xs font-semibold tracking-wide text-[#0F4C81] dark:text-[#38BDF8]">
               02. In-House Product Ecosystem
             </div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-4xl dark:text-[#F5F5F7]">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#171716] sm:text-4xl dark:text-[#F4F6FA]">
               Proprietary SaaS &amp; Cross-Platform Products
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+            <p className="mt-3 text-base leading-relaxed text-[#52525B] dark:text-[#A8B3C7]">
               Explore TIM’s flagship SaaS platforms side by side—switch between interactive product
               views, business outcomes, and verified system architecture.
             </p>
@@ -71,7 +71,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
             href={OFFICIAL_CHANNELS.githubReposUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-black/[0.1] bg-[#F5F5F7] px-4 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-black/25 hover:bg-[#EAEAEF] whitespace-nowrap shrink-0 md:self-auto dark:border-white/[0.12] dark:bg-[#14151A] dark:text-[#F5F5F7] dark:hover:border-white/25"
+            className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-black/[0.1] bg-[#F4F2EC] px-4 py-2 text-xs font-semibold text-[#171716] transition-colors hover:border-black/25 hover:bg-[#EAEAEF] whitespace-nowrap shrink-0 md:self-auto dark:border-white/[0.12] dark:bg-[#172236] dark:text-[#F4F6FA] dark:hover:border-white/25"
           >
             <Code2 className="h-4 w-4" aria-hidden="true" />
             <span>Inspect All GitHub Repositories</span>
@@ -101,17 +101,17 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedId(product.id)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-[border-color,background-color,color] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] ${
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-[border-color,background-color,color] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C81] ${
                   isSelected
-                    ? 'border-[#1D1D1F] bg-[#1D1D1F] text-white shadow-xs dark:border-[#F5F5F7] dark:bg-[#F5F5F7] dark:text-[#1D1D1F]'
-                    : 'border-black/[0.09] bg-[#F5F5F7] text-[#52525B] hover:border-black/25 hover:text-[#1D1D1F] dark:border-white/[0.1] dark:bg-[#14151A] dark:text-[#A1A1AA] dark:hover:border-white/25 dark:hover:text-[#F5F5F7]'
+                    ? 'border-[#171716] bg-[#171716] text-white shadow-xs dark:border-[#F4F2EC] dark:bg-[#F4F2EC] dark:text-[#171716]'
+                    : 'border-black/[0.09] bg-[#F4F2EC] text-[#52525B] hover:border-black/25 hover:text-[#171716] dark:border-white/[0.1] dark:bg-[#172236] dark:text-[#A8B3C7] dark:hover:border-white/25 dark:hover:text-[#F4F6FA]'
                 }`}
               >
                 <span
                   className={`font-mono text-[11px] tabular-nums ${
                     isSelected
-                      ? 'text-white/75 dark:text-[#1D1D1F]/70'
-                      : 'text-[#C81E37] dark:text-[#FB566E]'
+                      ? 'text-white/75 dark:text-[#171716]/70'
+                      : 'text-[#0F4C81] dark:text-[#38BDF8]'
                   }`}
                 >
                   0{index + 1}
@@ -123,47 +123,47 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
         </div>
 
         {/* Main Two-Column Executive Product Spotlight */}
-        <div className="mt-8 rounded-3xl border border-black/[0.08] bg-[#FBFBFD] p-4 shadow-xs sm:p-8 lg:p-10 dark:border-white/[0.09] dark:bg-[#14151A]">
+        <div className="mt-8 rounded-3xl border border-black/[0.08] bg-[#FAF9F6] p-4 shadow-xs sm:p-8 lg:p-10 dark:border-white/[0.09] dark:bg-[#172236]">
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Business Outcome Breakdown */}
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold text-[#C81E37] dark:text-[#FB566E]">
+                  <span className="font-semibold text-[#0F4C81] dark:text-[#38BDF8]">
                     {activeProduct.status}
                   </span>
                   <span aria-hidden="true" className="text-[#8E8E93]">
                     ·
                   </span>
-                  <span className="text-[#6E6E73] dark:text-[#A1A1AA]">
+                  <span className="text-[#6E6E73] dark:text-[#A8B3C7]">
                     {activeProduct.industry}
                   </span>
                 </div>
 
-                <h3 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-3xl dark:text-[#F5F5F7]">
+                <h3 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#171716] sm:text-3xl dark:text-[#F4F6FA]">
                   {activeProduct.title}
                 </h3>
                 <p className="mt-1 text-sm font-semibold text-[#52525B] dark:text-[#D4D4D8]">
                   {activeProduct.subtitle}
                 </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base dark:text-[#A1A1AA]">
+                <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base dark:text-[#A8B3C7]">
                   {activeProduct.summary}
                 </p>
 
                 {/* Scannable Key Capabilities List */}
                 <div className="mt-6 border-t border-black/[0.07] pt-5 dark:border-white/[0.08]">
-                  <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <div className="text-xs font-semibold text-[#171716] dark:text-[#F4F6FA]">
                     What It Delivers
                   </div>
                   <ul className="mt-3 space-y-2.5">
                     {activeProduct.deliverables.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed text-[#52525B] sm:text-sm dark:text-[#A1A1AA]"
+                        className="flex items-start gap-2.5 text-xs leading-relaxed text-[#52525B] sm:text-sm dark:text-[#A8B3C7]"
                       >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#C81E37] dark:text-[#FB566E]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C81] dark:text-[#38BDF8]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -175,7 +175,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
 
               {/* Action Buttons & Live Surface Info */}
               <div className="mt-8 border-t border-black/[0.07] pt-5 dark:border-white/[0.08]">
-                <div className="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1AA]">
+                <div className="font-mono text-[11px] text-[#6E6E73] dark:text-[#A8B3C7]">
                   {activeProduct.techStack.join(' · ')}
                 </div>
 
@@ -185,7 +185,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                       href={activeProduct.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1D1D1F] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-black whitespace-nowrap shrink-0 dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#171716] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-black whitespace-nowrap shrink-0 dark:bg-[#F4F2EC] dark:text-[#171716] dark:hover:bg-white"
                     >
                       <span>Launch {activeProduct.domainDisplay}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,9 +195,9 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectProject(activeProduct)}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-black/25 hover:bg-[#F5F5F7] whitespace-nowrap shrink-0 dark:border-white/[0.12] dark:bg-[#1C1E26] dark:text-[#F5F5F7] dark:hover:border-white/25"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-xs font-semibold text-[#171716] transition-colors hover:border-black/25 hover:bg-[#F4F2EC] whitespace-nowrap shrink-0 dark:border-white/[0.12] dark:bg-[#1E293B] dark:text-[#F4F6FA] dark:hover:border-white/25"
                   >
-                    <Layers className="h-3.5 w-3.5 text-[#C81E37] dark:text-[#FB566E]" aria-hidden="true" />
+                    <Layers className="h-3.5 w-3.5 text-[#0F4C81] dark:text-[#38BDF8]" aria-hidden="true" />
                     <span>Full Architecture</span>
                   </button>
 
@@ -206,7 +206,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                       href={activeProduct.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#1D1D1F] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
+                      className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-semibold text-[#52525B] transition-colors hover:text-[#171716] whitespace-nowrap shrink-0 dark:text-[#A8B3C7] dark:hover:text-[#F4F6FA]"
                     >
                       <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>GitHub</span>
@@ -218,14 +218,14 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
 
             {/* Right Column: Clean Multi-Mode Product Stage (Apple Display Style) */}
             <div className="flex flex-col lg:col-span-7">
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-4 shadow-xs sm:p-6 dark:border-white/[0.09] dark:bg-[#0E0F13]">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-4 shadow-xs sm:p-6 dark:border-white/[0.09] dark:bg-[#101827]">
                 {/* Stage Header & Segmented Mode Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] pb-4 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2 font-mono text-xs text-[#52525B] dark:text-[#D4D4D8]">
                     {isMultiSurface ? (
-                      <Smartphone className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" aria-hidden="true" />
+                      <Smartphone className="h-4 w-4 text-[#0F4C81] dark:text-[#38BDF8]" aria-hidden="true" />
                     ) : (
-                      <Sparkles className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" aria-hidden="true" />
+                      <Sparkles className="h-4 w-4 text-[#0F4C81] dark:text-[#38BDF8]" aria-hidden="true" />
                     )}
                     <span>{activeProduct.domainDisplay}</span>
                   </div>
@@ -233,7 +233,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                   <div
                     role="tablist"
                     aria-label="Product stage view mode"
-                    className="grid w-full grid-cols-3 rounded-xl bg-[#F5F5F7] p-1 sm:inline-flex sm:w-auto dark:bg-[#181920]"
+                    className="grid w-full grid-cols-3 rounded-xl bg-[#F4F2EC] p-1 sm:inline-flex sm:w-auto dark:bg-[#1E293B]"
                   >
                     {[
                       { id: 'ui' as const, label: 'Product View', icon: Monitor },
@@ -251,8 +251,8 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                           onClick={() => setStageMode(mode.id)}
                           className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap sm:gap-1.5 sm:px-2.5 ${
                             active
-                              ? 'bg-white text-[#1D1D1F] shadow-xs dark:bg-[#262833] dark:text-[#F5F5F7]'
-                              : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]'
+                              ? 'bg-white text-[#171716] shadow-xs dark:bg-[#101827] dark:text-[#F4F6FA]'
+                              : 'text-[#6E6E73] hover:text-[#171716] dark:text-[#A8B3C7] dark:hover:text-[#F4F6FA]'
                           }`}
                         >
                           <Icon className="hidden h-3 w-3 shrink-0 sm:inline-block" aria-hidden="true" />
@@ -273,13 +273,13 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                         tall
                       />
                       {activeProduct.secondaryLiveUrl && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1AA]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A8B3C7]">
                           <span>Companion deployment available</span>
                           <a
                             href={activeProduct.secondaryLiveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-[#C81E37] hover:underline dark:text-[#FB566E]"
+                            className="inline-flex items-center gap-1 font-semibold text-[#0F4C81] hover:underline dark:text-[#38BDF8]"
                           >
                             <span>{activeProduct.secondaryLiveLabel || 'Open Companion App'}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -292,7 +292,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                   {stageMode === 'impact' && (
                     <div className="grid h-full grid-cols-1 gap-6 divide-y divide-black/[0.07] py-2 sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-white/[0.08]">
                       <div className="pb-4 sm:pr-6 sm:pb-0">
-                        <div className="text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1AA]">
+                        <div className="text-xs font-semibold text-[#6E6E73] dark:text-[#A8B3C7]">
                           01. Operational Bottleneck
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#D4D4D8]">
@@ -300,10 +300,10 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                         </p>
                       </div>
                       <div className="pt-4 sm:pt-0 sm:pl-6">
-                        <div className="text-xs font-semibold text-[#C81E37] dark:text-[#FB566E]">
+                        <div className="text-xs font-semibold text-[#0F4C81] dark:text-[#38BDF8]">
                           02. Engineered Outcome
                         </div>
-                        <p className="mt-3 text-sm leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <p className="mt-3 text-sm leading-relaxed text-[#171716] dark:text-[#F4F6FA]">
                           {activeProduct.solution}
                         </p>
                       </div>
@@ -317,7 +317,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                           key={layer.layer}
                           className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                         >
-                          <span className="font-mono text-xs font-semibold text-[#C81E37] shrink-0 dark:text-[#FB566E]">
+                          <span className="font-mono text-xs font-semibold text-[#0F4C81] shrink-0 dark:text-[#38BDF8]">
                             {layer.layer}
                           </span>
                           <span className="text-xs leading-relaxed text-[#52525B] sm:text-right sm:text-sm dark:text-[#D4D4D8]">
@@ -330,7 +330,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                 </div>
 
                 {/* Stage Footer Strip */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.07] pt-3.5 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1AA]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.07] pt-3.5 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A8B3C7]">
                   <span>
                     {isMultiSurface
                       ? 'Multi-Surface Web & Mobile Architecture'
@@ -339,7 +339,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectProject(activeProduct)}
-                    className="font-semibold text-[#1D1D1F] transition-colors hover:text-[#C81E37] dark:text-[#F5F5F7] dark:hover:text-[#FB566E]"
+                    className="font-semibold text-[#171716] transition-colors hover:text-[#0F4C81] dark:text-[#F4F6FA] dark:hover:text-[#38BDF8]"
                   >
                     Open Full Specs →
                   </button>
@@ -359,17 +359,17 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                 <div className="flex h-full flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#C81E37] dark:text-[#FB566E]">
+                      <span className="font-semibold text-[#0F4C81] dark:text-[#38BDF8]">
                         {product.status}
                       </span>
-                      <span className="truncate font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1AA]">
+                      <span className="truncate font-mono text-[11px] text-[#6E6E73] dark:text-[#A8B3C7]">
                         {product.domainDisplay}
                       </span>
                     </div>
-                    <h4 className="mt-2 text-base font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <h4 className="mt-2 text-base font-bold text-[#171716] dark:text-[#F4F6FA]">
                       {product.title}
                     </h4>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#52525B] dark:text-[#A8B3C7]">
                       {product.subtitle}
                     </p>
                   </div>
@@ -378,7 +378,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedId(product.id)}
-                      className="text-xs font-semibold text-[#1D1D1F] hover:text-[#C81E37] dark:text-[#F5F5F7] dark:hover:text-[#FB566E]"
+                      className="text-xs font-semibold text-[#171716] hover:text-[#0F4C81] dark:text-[#F4F6FA] dark:hover:text-[#38BDF8]"
                     >
                       Spotlight Product →
                     </button>
@@ -387,7 +387,7 @@ export const FlagshipShowcase: React.FC<FlagshipShowcaseProps> = ({
                         href={product.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#6E6E73] hover:text-[#171716] dark:text-[#A8B3C7] dark:hover:text-[#F4F6FA]"
                       >
                         <span>Visit</span>
                         <ArrowUpRight className="h-3 w-3" />

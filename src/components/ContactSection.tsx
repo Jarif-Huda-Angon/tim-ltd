@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Send,
-  CheckCircle2,
   ArrowUpRight,
+  CheckCircle2,
   Mail,
-  Code2,
-  Globe,
-  Copy,
-  Check,
+  Send,
+  RotateCcw,
 } from 'lucide-react';
 import { OFFICIAL_CHANNELS } from '../data/projects';
 import {
@@ -20,572 +17,354 @@ import {
   createInquirySubmission,
   validateInquiryForm,
 } from '../utils/portfolioLogic';
-import { NeonCard } from './NeonCard';
 
 interface ContactSectionProps {
-  selectedService: InquiryServiceOption;
-  prefilledNote: string;
+  selectedService?: InquiryServiceOption;
+  prefilledNote?: string;
 }
-
-const STORAGE_KEY = 'tim-submitted-inquiries';
-
-const SERVICE_BLUEPRINT_PREVIEW: Record<
-  InquiryServiceOption,
-  { stack: string; reference: string }
-> = {
-  'Real Estate Website': {
-    stack: 'Custom Search Taxonomy · ACF Pro / Next.js · Direct Buyer Lead Routing',
-    reference: 'Modeled after Nelaza Ltd & TIM Real Estate Vertical',
-  },
-  'Custom CRM': {
-    stack: 'TypeScript · PostgreSQL / Firebase · Kanban SLA Engine · 2-Way Sheets Sync',
-    reference: 'Modeled after CounselPilot & 4UEducation CRM',
-  },
-  'Mobile/Web App': {
-    stack: 'React / Vite · Android / Google Play Package · Firebase Auth & Firestore',
-    reference: 'Modeled after ScholarBridge & Gym-Flow',
-  },
-  'AI Automation': {
-    stack: 'Server-Side LLM APIs · Make.com Webhooks · WhatsApp Cloud API',
-    reference: 'Modeled after AIM (AI Mechanics) & ScholarBridge',
-  },
-  Other: {
-    stack: 'Tailored Full-Stack Architecture · Express / Next.js · Custom API Integrations',
-    reference: 'Scoped directly with TIM engineering lead',
-  },
-};
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedService,
   prefilledNote,
 }) => {
-  const [form, setForm] = useState<InquiryFormInput>({
+  const [formState, setFormState] = useState<InquiryFormInput>({
     name: '',
     email: '',
     company: '',
-    serviceNeeded: selectedService,
-    estimatedBudget: BUDGET_OPTIONS[1],
-    projectBrief: '',
+    serviceNeeded: selectedService || 'Custom Web Platform',
+    estimatedBudget: BUDGET_OPTIONS[0],
+    projectBrief: prefilledNote || '',
   });
 
   const [errors, setErrors] = useState<InquiryValidationErrors>({});
-  const [submittedList, setSubmittedList] = useState<SubmittedInquiry[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as SubmittedInquiry[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [latestSubmission, setLatestSubmission] = useState<SubmittedInquiry | null>(null);
-  const [copiedBrief, setCopiedBrief] = useState(false);
+  const [submittedRecord, setSubmittedRecord] =
+    useState<SubmittedInquiry | null>(null);
 
   useEffect(() => {
-    setForm((prev) => ({
-      ...prev,
-      serviceNeeded: selectedService,
-      projectBrief:
-        prefilledNote && !prev.projectBrief.trim()
-          ? prefilledNote
-          : prev.projectBrief,
-    }));
-    setLatestSubmission(null);
-  }, [selectedService, prefilledNote]);
-
-  const handleChange = (
-    field: keyof InquiryFormInput,
-    value: string
-  ) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-    if (errors[field as keyof InquiryValidationErrors]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (selectedService) {
+      setFormState((prev) => ({
+        ...prev,
+        serviceNeeded: selectedService,
+      }));
     }
-  };
+  }, [selectedService]);
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    const validationErrors = validateInquiryForm(form);
+  useEffect(() => {
+    if (prefilledNote) {
+      setFormState((prev) => ({
+        ...prev,
+        projectBrief: prefilledNote,
+      }));
+    }
+  }, [prefilledNote]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validateInquiryForm(formState);
+    setErrors(validationErrors);
+
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
       return;
     }
 
-    const record = createInquirySubmission(form);
-    const updated = [record, ...submittedList];
-    setSubmittedList(updated);
-    setLatestSubmission(record);
+    const record = createInquirySubmission(formState);
+    setSubmittedRecord(record);
+  };
+
+  const handleReset = () => {
+    setSubmittedRecord(null);
     setErrors({});
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors in restricted frames
-    }
-  };
-
-  const handleCopySummary = async () => {
-    if (!latestSubmission) return;
-    const text = [
-      `Reference: ${latestSubmission.id}`,
-      `Name: ${latestSubmission.name}`,
-      `Email: ${latestSubmission.email}`,
-      `Company: ${latestSubmission.company || 'N/A'}`,
-      `Service: ${latestSubmission.serviceNeeded}`,
-      `Budget: ${latestSubmission.estimatedBudget}`,
-      `Brief: ${latestSubmission.projectBrief}`,
-    ].join('\n');
-
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedBrief(true);
-      setTimeout(() => setCopiedBrief(false), 2000);
-    } catch {
-      setCopiedBrief(false);
-    }
-  };
-
-  const handleResetForNewBrief = () => {
-    setLatestSubmission(null);
-    setForm({
+    setFormState({
       name: '',
       email: '',
       company: '',
-      serviceNeeded: 'Custom CRM',
-      estimatedBudget: BUDGET_OPTIONS[1],
+      serviceNeeded: 'Custom Web Platform',
+      estimatedBudget: BUDGET_OPTIONS[0],
       projectBrief: '',
     });
   };
 
-  const dynamicStackHint = SERVICE_BLUEPRINT_PREVIEW[form.serviceNeeded];
-
   return (
     <section
       id="contact"
-      className="scroll-mt-16 bg-[#F5F5F7] py-16 md:py-24 dark:bg-[#0B0C0F]"
+      className="scroll-mt-20 bg-[#EDF1F6] py-16 lg:py-22 dark:bg-[#040507]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Column: Direct Engineering Contact & Verified Channels */}
-          <div className="lg:col-span-5">
-            <div className="text-xs font-semibold tracking-wide text-[#C81E37] dark:text-[#FB566E]">
-              06. Start a Project
-            </div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-4xl dark:text-[#F5F5F7]">
-              Scope Your Platform or Custom System with TIM.
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-              Share your workflow bottlenecks, target launch scope, or architecture questions. You
-              will speak directly with the engineering lead building your system.
-            </p>
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#EA580C] dark:text-[#F97316]">
+            06. Launch Sequence &amp; Project Scoping
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+            Let&apos;s Build Your Next Digital System
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            Share your web platform, mobile app, AI automation, or CRM requirements. TIM responds directly with technical architecture notes and milestone timelines.
+          </p>
+        </div>
 
-            {/* Clean Executive Stack Match Preview */}
-            <div className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-4 shadow-xs dark:border-white/[0.09] dark:bg-[#14151A]">
-              <div className="text-xs font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                Recommended Stack · {form.serviceNeeded}
+        {/* Two-Column White & Orange Scoping Studio */}
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left 4 Cols: Direct Channels */}
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs sm:p-8 lg:col-span-4 dark:border-white/[0.1] dark:bg-[#0D111A]">
+            <div>
+              <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-[#F97316]">
+                Direct Channels
               </div>
-              <div className="mt-1.5 font-mono text-xs leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {dynamicStackHint.stack}
-              </div>
-              <div className="mt-1.5 text-xs text-[#6E6E73] dark:text-[#A1A1AA]">
-                {dynamicStackHint.reference}
-              </div>
-            </div>
+              <h3 className="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white">
+                Reach TIM Studio Directly
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                Direct access to engineering leadership — no commission-only account middlemen.
+              </p>
 
-            {/* Verified Official Channels */}
-            <div className="mt-6 space-y-3">
-              <NeonCard className="rounded-xl">
+              <div className="mt-6 space-y-3 border-t border-slate-200 pt-5 text-xs dark:border-white/[0.08]">
                 <a
                   href={`mailto:${OFFICIAL_CHANNELS.contactEmail}`}
-                  className="flex items-center justify-between px-4 py-3.5"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-3 text-slate-900 transition-colors hover:border-[#EA580C] dark:border-white/[0.08] dark:bg-black/40 dark:text-white dark:hover:border-[#F97316]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
-                    <div>
-                      <div className="text-xs font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        Official Agency Email
-                      </div>
-                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        {OFFICIAL_CHANNELS.contactEmail}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#6E6E73] dark:text-[#A1A1AA]" />
+                  <span className="flex items-center gap-2 font-mono font-medium">
+                    <Mail className="h-3.5 w-3.5 text-[#EA580C] dark:text-[#F97316]" aria-hidden="true" />
+                    <span>{OFFICIAL_CHANNELS.contactEmail}</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                 </a>
-              </NeonCard>
 
-              <NeonCard className="rounded-xl">
-                <a
-                  href={OFFICIAL_CHANNELS.githubProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between px-4 py-3.5"
-                >
-                  <div className="flex items-center gap-3">
-                    <Code2 className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
-                    <div>
-                      <div className="text-xs font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        Verified GitHub Profile
-                      </div>
-                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        github.com/Jarif-Huda-Angon
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#6E6E73] dark:text-[#A1A1AA]" />
-                </a>
-              </NeonCard>
-
-              <NeonCard className="rounded-xl">
-                <a
-                  href={OFFICIAL_CHANNELS.linkedInUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between px-4 py-3.5"
-                >
-                  <div className="flex items-center gap-3">
-                    <Globe className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
-                    <div>
-                      <div className="text-xs font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        LinkedIn &amp; Founder Network
-                      </div>
-                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        linkedin.com/in/jarif-huda-angon
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#6E6E73] dark:text-[#A1A1AA]" />
-                </a>
-              </NeonCard>
-
-              <NeonCard className="rounded-xl">
                 <a
                   href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-4 py-3.5"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-3 text-slate-900 transition-colors hover:border-[#EA580C] dark:border-white/[0.08] dark:bg-black/40 dark:text-white dark:hover:border-[#F97316]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Globe className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
-                    <div>
-                      <div className="text-xs font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        TIM Real Estate Vertical
-                      </div>
-                      <div className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        {OFFICIAL_CHANNELS.realEstateVerticalDomain}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#6E6E73] dark:text-[#A1A1AA]" />
+                  <span className="font-mono font-medium">realestate.theitmechanics.com</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#EA580C] dark:text-[#F97316]" aria-hidden="true" />
                 </a>
-              </NeonCard>
+
+                <a
+                  href={OFFICIAL_CHANNELS.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-3 text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-black/40 dark:text-slate-300 dark:hover:text-white"
+                >
+                  <span className="font-mono">LinkedIn · Jarif Huda Angon</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
-            {submittedList.length > 0 && (
-              <div className="mt-6 rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.09] dark:bg-[#14151A]">
-                <div className="font-mono text-xs tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
-                  Recorded Project Briefs in Session: {submittedList.length} (Latest:{' '}
-                  <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {submittedList[0].id}
-                  </span>{' '}
-                  · {submittedList[0].serviceNeeded})
-                </div>
-              </div>
-            )}
+            <div className="mt-6 border-t border-slate-200 pt-4 font-mono text-[11px] text-slate-500 dark:border-white/[0.08] dark:text-slate-400">
+              Cyprus · Europe · South Asia · Worldwide Remote
+            </div>
           </div>
 
-          {/* Right Column: High-Converting Validated Project Inquiry Form */}
-          <div className="lg:col-span-7">
-            <NeonCard className="p-6 sm:p-8">
-              {latestSubmission ? (
-                <div role="status" aria-live="polite" className="space-y-5">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-6 w-6 shrink-0 text-[#C81E37] dark:text-[#FB566E]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <div className="font-mono text-xs font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                        Brief Logged · Reference {latestSubmission.id}
-                      </div>
-                      <h3 className="mt-1 text-xl font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        Thank you, {latestSubmission.name}. Your architecture brief is ready.
-                      </h3>
-                      <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-                        We have recorded your inquiry for{' '}
-                        <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                          {latestSubmission.serviceNeeded}
-                        </span>
-                        . You can also dispatch a direct email copy or copy the structured brief
-                        below.
-                      </p>
-                    </div>
+          {/* Right 8 Cols: Validated Project Scoping Form */}
+          <div className="rounded-3xl border border-slate-300 bg-white p-6 shadow-xs sm:p-8 lg:col-span-8 dark:border-white/[0.12] dark:bg-[#0D111A]">
+            {submittedRecord ? (
+              <div className="flex h-full flex-col justify-between gap-6 py-4">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>BRIEF RECEIVED · REF {submittedRecord.id}</span>
                   </div>
-
-                  <div className="space-y-2 rounded-xl border border-black/[0.08] bg-[#FBFBFD] p-4 font-mono text-xs dark:border-white/[0.09] dark:bg-[#0B0C0F]">
-                    <div className="flex justify-between gap-4">
-                      <span className="text-[#6E6E73] dark:text-[#A1A1AA]">Contact</span>
-                      <span className="text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        {latestSubmission.name} ({latestSubmission.email})
-                      </span>
-                    </div>
-                    {latestSubmission.company && (
-                      <div className="flex justify-between gap-4">
-                        <span className="text-[#6E6E73] dark:text-[#A1A1AA]">Company / Brand</span>
-                        <span className="text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
-                          {latestSubmission.company}
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex justify-between gap-4">
-                      <span className="text-[#6E6E73] dark:text-[#A1A1AA]">Service &amp; Budget</span>
-                      <span className="text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        {latestSubmission.serviceNeeded} · {latestSubmission.estimatedBudget}
-                      </span>
-                    </div>
-                    <div className="border-t border-black/[0.07] pt-2 dark:border-white/[0.08]">
-                      <div className="text-[#6E6E73] dark:text-[#A1A1AA]">Project Brief</div>
-                      <p className="mt-1 whitespace-pre-wrap text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        {latestSubmission.projectBrief}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={`mailto:${OFFICIAL_CHANNELS.contactEmail}?subject=${encodeURIComponent(
-                        `[${latestSubmission.id}] ${latestSubmission.serviceNeeded} Inquiry — ${
-                          latestSubmission.company || latestSubmission.name
-                        }`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${latestSubmission.name}\nEmail: ${latestSubmission.email}\nCompany: ${latestSubmission.company}\nService: ${latestSubmission.serviceNeeded}\nEstimated Budget: ${latestSubmission.estimatedBudget}\n\nProject Brief:\n${latestSubmission.projectBrief}`
-                      )}`}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1D1D1F] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-black whitespace-nowrap shrink-0 dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
-                    >
-                      <Mail className="h-3.5 w-3.5" />
-                      <span>Send Direct Email Copy</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] px-4 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-black/25 whitespace-nowrap shrink-0 dark:border-white/[0.12] dark:bg-[#1C1E26] dark:text-[#F5F5F7]"
-                    >
-                      {copiedBrief ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#C81E37] dark:text-[#FB566E]" />
-                          <span>Brief Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy Structured Brief</span>
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleResetForNewBrief}
-                      className="inline-flex min-h-10 items-center px-3 py-2 text-xs font-semibold text-[#6E6E73] underline underline-offset-4 hover:text-[#1D1D1F] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]"
-                    >
-                      Submit Another Inquiry
-                    </button>
-                  </div>
+                  <h3 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white">
+                    Thank you, {submittedRecord.name}. Your architecture brief is logged.
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                    We have recorded your inquiry for{' '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {submittedRecord.serviceNeeded}
+                    </strong>{' '}
+                    ({submittedRecord.estimatedBudget}) and will reply to{' '}
+                    <strong className="text-[#EA580C] dark:text-[#F97316]">
+                      {submittedRecord.email}
+                    </strong>
+                    .
+                  </p>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {/* Name */}
-                    <div>
-                      <label
-                        htmlFor="inquiry-name"
-                        className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
-                      >
-                        Name <span className="text-[#C81E37] dark:text-[#FB566E]">*</span>
-                      </label>
-                      <input
-                        id="inquiry-name"
-                        name="name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => handleChange('name', e.target.value)}
-                        aria-invalid={Boolean(errors.name)}
-                        aria-describedby={errors.name ? 'inquiry-name-error' : undefined}
-                        placeholder="Your full name"
-                        className="mt-1.5 h-11 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] px-3.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
-                      />
-                      {errors.name && (
-                        <p
-                          id="inquiry-name-error"
-                          role="alert"
-                          className="mt-1.5 text-xs font-medium text-[#C81E37] dark:text-[#FB566E]"
-                        >
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
 
-                    {/* Email */}
-                    <div>
-                      <label
-                        htmlFor="inquiry-email"
-                        className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
-                      >
-                        Email <span className="text-[#C81E37] dark:text-[#FB566E]">*</span>
-                      </label>
-                      <input
-                        id="inquiry-email"
-                        name="email"
-                        type="email"
-                        required
-                        value={form.email}
-                        onChange={(e) => handleChange('email', e.target.value)}
-                        aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? 'inquiry-email-error' : undefined}
-                        placeholder="you@company.com"
-                        className="mt-1.5 h-11 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] px-3.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
-                      />
-                      {errors.email && (
-                        <p
-                          id="inquiry-email-error"
-                          role="alert"
-                          className="mt-1.5 text-xs font-medium text-[#C81E37] dark:text-[#FB566E]"
-                        >
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {/* Company / Brand */}
-                    <div>
-                      <label
-                        htmlFor="inquiry-company"
-                        className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
-                      >
-                        Company / Brand
-                      </label>
-                      <input
-                        id="inquiry-company"
-                        name="company"
-                        type="text"
-                        value={form.company}
-                        onChange={(e) => handleChange('company', e.target.value)}
-                        placeholder="Organization or project name"
-                        className="mt-1.5 h-11 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] px-3.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
-                      />
-                    </div>
-
-                    {/* Service Needed */}
-                    <div>
-                      <label
-                        htmlFor="inquiry-service"
-                        className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
-                      >
-                        Service Needed <span className="text-[#C81E37] dark:text-[#FB566E]">*</span>
-                      </label>
-                      <select
-                        id="inquiry-service"
-                        name="serviceNeeded"
-                        value={form.serviceNeeded}
-                        onChange={(e) =>
-                          handleChange('serviceNeeded', e.target.value as InquiryServiceOption)
-                        }
-                        className="mt-1.5 h-11 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] px-3 text-sm text-[#1D1D1F] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
-                      >
-                        {SERVICE_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Estimated Budget */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-[#F8FAFC] px-5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:border-[#EA580C] dark:border-white/[0.16] dark:bg-black/40 dark:text-white"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Submit Another Scope</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
-                      htmlFor="inquiry-budget"
-                      className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
                     >
-                      Estimated Budget <span className="text-[#C81E37] dark:text-[#FB566E]">*</span>
+                      Your Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={formState.name}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, name: e.target.value }))
+                      }
+                      placeholder="Elena Georgiou"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#F97316]"
+                    />
+                    {errors.name && (
+                      <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      Work Email *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={formState.email}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      placeholder="elena@company.com"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#F97316]"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label
+                      htmlFor="contact-company"
+                      className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      Company / Brand
+                    </label>
+                    <input
+                      id="contact-company"
+                      type="text"
+                      value={formState.company}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, company: e.target.value }))
+                      }
+                      placeholder="Optional"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#F97316]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-service"
+                      className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      System Track *
                     </label>
                     <select
-                      id="inquiry-budget"
-                      name="estimatedBudget"
-                      value={form.estimatedBudget}
-                      onChange={(e) => handleChange('estimatedBudget', e.target.value)}
-                      aria-invalid={Boolean(errors.estimatedBudget)}
-                      aria-describedby={errors.estimatedBudget ? 'inquiry-budget-error' : undefined}
-                      className="mt-1.5 h-11 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] px-3 text-sm text-[#1D1D1F] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
+                      id="contact-service"
+                      value={formState.serviceNeeded}
+                      onChange={(e) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          serviceNeeded: e.target.value as InquiryServiceOption,
+                        }))
+                      }
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:focus:border-[#F97316]"
                     >
-                      <option value="">Select estimated budget range...</option>
-                      {BUDGET_OPTIONS.map((budget) => (
-                        <option key={budget} value={budget}>
-                          {budget}
+                      {SERVICE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      Investment Track *
+                    </label>
+                    <select
+                      id="contact-budget"
+                      value={formState.estimatedBudget}
+                      onChange={(e) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          estimatedBudget: e.target.value,
+                        }))
+                      }
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:focus:border-[#F97316]"
+                    >
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
                         </option>
                       ))}
                     </select>
                     {errors.estimatedBudget && (
-                      <p
-                        id="inquiry-budget-error"
-                        role="alert"
-                        className="mt-1.5 text-xs font-medium text-[#C81E37] dark:text-[#FB566E]"
-                      >
+                      <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                         {errors.estimatedBudget}
                       </p>
                     )}
                   </div>
+                </div>
 
-                  {/* Project Brief */}
-                  <div>
-                    <label
-                      htmlFor="inquiry-brief"
-                      className="block text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
-                    >
-                      Project Brief <span className="text-[#C81E37] dark:text-[#FB566E]">*</span>
-                    </label>
-                    <textarea
-                      id="inquiry-brief"
-                      name="projectBrief"
-                      rows={4}
-                      required
-                      value={form.projectBrief}
-                      onChange={(e) => handleChange('projectBrief', e.target.value)}
-                      aria-invalid={Boolean(errors.projectBrief)}
-                      aria-describedby={errors.projectBrief ? 'inquiry-brief-error' : undefined}
-                      placeholder="Describe your target platform, current workflow bottleneck, integrations (WhatsApp, Sheets, LLM), or desired timeline..."
-                      className="mt-1.5 w-full rounded-xl border border-black/[0.1] bg-[#FBFBFD] p-3.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:border-[#1D1D1F] focus:bg-white focus:outline-none dark:border-white/[0.1] dark:bg-[#0B0C0F] dark:text-[#F5F5F7] dark:focus:border-white/40"
-                    />
-                    {errors.projectBrief && (
-                      <p
-                        id="inquiry-brief-error"
-                        role="alert"
-                        className="mt-1.5 text-xs font-medium text-[#C81E37] dark:text-[#FB566E]"
-                      >
-                        {errors.projectBrief}
-                      </p>
-                    )}
-                  </div>
+                <div>
+                  <label
+                    htmlFor="contact-brief"
+                    className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
+                  >
+                    Project Goals &amp; Workflow Brief *
+                  </label>
+                  <textarea
+                    id="contact-brief"
+                    rows={4}
+                    value={formState.projectBrief}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        projectBrief: e.target.value,
+                      }))
+                    }
+                    placeholder="Briefly describe the website, CRM pipeline, or AI automation workflow you want built..."
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-[#EA580C] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#040507] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#F97316]"
+                  />
+                  {errors.projectBrief && (
+                    <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                      {errors.projectBrief}
+                    </p>
+                  )}
+                </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <span className="text-xs text-[#6E6E73] dark:text-[#A1A1AA]">
-                      Direct technical review · No sales middlemen
-                    </span>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    Direct engineering reply within 1 business day
+                  </span>
 
-                    <button
-                      type="submit"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1D1D1F] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-black whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
-                    >
-                      <span>Submit Project Brief</span>
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </form>
-              )}
-            </NeonCard>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#EA580C] px-6 py-2.5 font-display text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C2410C] dark:bg-[#F97316] dark:hover:bg-orange-500"
+                  >
+                    <span>Send Project Brief</span>
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

@@ -2,372 +2,368 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Layers,
-  Globe,
-  Database,
   Check,
+  Layers,
+  Cpu,
+  Building2,
 } from 'lucide-react';
-import { ECOSYSTEM_STRIP, OFFICIAL_CHANNELS } from '../data/projects';
+import { OFFICIAL_CHANNELS } from '../data/projects';
 import { TimLogo } from './TimLogo';
-import { NeonCard } from './NeonCard';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
   onBookCall: () => void;
+  onInspectStack: () => void;
 }
 
-type SolutionTab = 'mother-agency' | 'saas-ecosystem' | 'real-estate';
+type OverviewTab = 'agency' | 'saas' | 'realestate';
+type OverviewStep = '01' | '02' | '03';
 
-const SOLUTION_VIEWS: Record<
-  SolutionTab,
+const OVERVIEW_DATA: Record<
+  OverviewTab,
   {
-    headline: string;
+    badge: string;
+    heading: string;
     description: string;
-    pillars: { label: string; detail: string }[];
-    rows: { label: string; value: string; highlight?: boolean }[];
+    steps: Record<OverviewStep, string>;
+    rows: { label: string; value: string }[];
   }
 > = {
-  'mother-agency': {
-    headline: 'The Mother Agency (theitmechanics.com)',
+  agency: {
+    badge: 'The Mother Agency (theitmechanics.com)',
+    heading: 'The Mother Agency (theitmechanics.com)',
     description:
       'Full-cycle software engineering for custom client web platforms, B2B food marketplaces, hospitality systems, and internal enterprise CRMs.',
-    pillars: [
-      { label: '01. Scope', detail: 'Relational data models and conversion architecture mapped directly to business operations.' },
-      { label: '02. Build & AI', detail: 'React, Next.js, TypeScript, Express, and reliable server-side LLM automation.' },
-      { label: '03. Launch', detail: 'Deployed across custom web domains and Google Play with clear post-launch support.' },
-    ],
+    steps: {
+      '01': 'Relational data models and conversion architecture mapped directly to business operations.',
+      '02': 'React, Next.js, Node/Express & PostgreSQL pipelines built with clean source ownership.',
+      '03': 'Direct production deployment across Cyprus, Europe, and global cloud infrastructure.',
+    },
     rows: [
       { label: 'Client Deployments', value: 'Cyprus · Europe · South Asia' },
       { label: 'Core Delivery', value: 'Web · CRM · Android · AI Workflows' },
       { label: 'Automation Layer', value: 'LLM APIs · WhatsApp · Sheets Sync' },
     ],
   },
-  'saas-ecosystem': {
-    headline: 'Proprietary SaaS & Vertical Engines',
+  saas: {
+    badge: 'Proprietary Software & Google Play Apps',
+    heading: 'In-House SaaS Ecosystem',
     description:
-      'TIM builds and operates its own production software—reusing battle-tested multi-tenant engines to accelerate client systems.',
-    pillars: [
-      { label: '01. 11s Intake', detail: 'Student GPA and budget captured in 11 seconds, or IG URL ingested with zero prompts.' },
-      { label: '02. Workflows', detail: 'Personalized professor outreach synthesis, meal vision tracking, or instant SLA routing.' },
-      { label: '03. Live Sync', detail: '7-stage Kanban tracking and reliable two-way Google Sheets persistence.' },
-    ],
+      'Productized software platforms engineered and operated by TIM—from ScholarBridge on Google Play to AIM and CounselPilot.',
+    steps: {
+      '01': 'Multi-tenant isolation across agencies, academic outreach users, and fitness facilities.',
+      '02': 'Server-side Gemini/LLM orchestration, IG-to-Web automation, and vision logging.',
+      '03': 'Live across Web & Google Play Store with continuous telemetry and feature sprints.',
+    },
     rows: [
-      { label: 'ScholarBridge', value: 'Web + Google Play', highlight: true },
-      { label: 'CounselPilot', value: '11s Triage · 7-Stage CRM' },
-      { label: 'AIM (AI Mechanics) · D-Raw', value: 'IG-to-Web AI & Gym Floor OS' },
+      { label: 'Live Flagships', value: 'ScholarBridge · CounselPilot · AIM' },
+      { label: 'Distribution', value: 'Web Cloud + Google Play Android' },
+      { label: 'AI Capabilities', value: 'Zero-Prompt Web · 11s Triage · Vision' },
     ],
   },
-  'real-estate': {
-    headline: 'TIM Real Estate (realestate.theitmechanics.com)',
+  realestate: {
+    badge: 'Dedicated Industry Divisions',
+    heading: 'Industry Verticals & Growth Engines',
     description:
-      'Dedicated industry vertical building custom property development platforms, fast unit search filters, and automated buyer inquiry pipelines.',
-    pillars: [
-      { label: '01. Taxonomy', detail: 'Separates off-plan developments, penthouses, and ready residences cleanly.' },
-      { label: '02. Search', detail: 'Zero-reload filtering across Cyprus districts, bedrooms, and build phase.' },
-      { label: '03. Routing', detail: 'Captures viewing requests directly beside floorplans and unit specifications.' },
-    ],
+      'Specialized vertical platforms across Real Estate (realestate.theitmechanics.com), Hospitality & F&B (AIM, Sesula), EdTech, and Fitness operations.',
+    steps: {
+      '01': 'Custom B2B & consumer architectures tailored for property portals, hospitality menus, and fitness floors.',
+      '02': '4K AI Motion Reels generated from flat photos + 24/7 WhatsApp & CRM qualification pipelines.',
+      '03': 'Predictable launch at €299/mo on a 12-month Rent-to-Own track or fixed enterprise delivery.',
+    },
     rows: [
-      { label: 'Flagship Proof', value: 'Nelaza Ltd (nelazaltd.com)', highlight: true },
-      { label: 'Search UX', value: 'District · Beds · Build Stage' },
-      { label: 'Lead Routing', value: 'Direct Viewing & CRM Capture' },
+      { label: 'Real Estate Arm', value: 'realestate.theitmechanics.com' },
+      { label: 'Hospitality & B2B', value: 'AIM · Sesula · ITFoodOnline' },
+      { label: 'Ownership Track', value: '€299/mo · 12-Mo Rent-to-Own' },
     ],
   },
 };
 
-const PLATFORM_STACK = [
-  'Nelaza Ltd (nelazaltd.com)',
-  '4UEducation CRM',
-  'ScholarBridge (Web & Google Play)',
-  'CounselPilot SaaS',
-  'AIM (AI Mechanics)',
-  'D-Raw Floor OS',
-  'Gym-Flow CRM',
-  'Sesula Kalamaki Cyprus',
-  'Burger Box Cyprus',
-  'ITFoodOnline · AllFoodOnline B2B',
-  'Lifeline Group Portal',
-];
-
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreWork,
   onBookCall,
+  onInspectStack,
 }) => {
-  const [activeTab, setActiveTab] = useState<SolutionTab>('mother-agency');
-  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
+  const [activeTab, setActiveTab] = useState<OverviewTab>('agency');
+  const [activeStep, setActiveStep] = useState<OverviewStep>('01');
 
-  const currentView = SOLUTION_VIEWS[activeTab];
-
-  const handleTabChange = (tab: SolutionTab) => {
-    setActiveTab(tab);
-    setActiveStepIdx(0);
-  };
+  const currentOverview = OVERVIEW_DATA[activeTab];
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-black/[0.08] tim-grid-surface dark:border-white/[0.08]"
+      className="tim-grid-surface tim-hero-ambient relative overflow-hidden border-b border-slate-300/80 pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 dark:border-white/[0.06]"
     >
-      <div className="pointer-events-none absolute inset-0 tim-hero-glow" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Two-Column Hero matching User's First Screenshot Layout in White + TIM Orange */}
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left 6 Cols: Headline, Value Prop, CTAs, Proof Strip */}
+          <div className="flex flex-col justify-between lg:col-span-6">
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-wide text-[#EA580C] dark:text-[#F97316]">
+                theitmechanics.com · AI Automation, Custom Software &amp; Proprietary SaaS Studio
+              </p>
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 md:pt-20 md:pb-16 lg:px-8">
-        {/* 2-Column Executive Split Hero */}
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Preserved TIM Positioning Copy with Apple/Shopify Editorial Restraint */}
-          <div className="flex flex-col justify-center lg:col-span-7">
-            <div className="mb-4 flex flex-col gap-1 text-xs font-medium text-[#6E6E73] sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 dark:text-[#A1A1AA]">
-              <span className="font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                {OFFICIAL_CHANNELS.motherAgencyDomain}
-              </span>
-              <span aria-hidden="true" className="hidden sm:inline">
-                ·
-              </span>
-              <span>AI Automation, Custom Software &amp; Proprietary SaaS Studio</span>
+              <h1 className="mt-4 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] dark:text-white">
+                Engineering Intelligent Software &amp; Digital Systems That{' '}
+                <span className="bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#F97316] bg-clip-text text-transparent dark:from-orange-200 dark:via-[#F97316] dark:to-amber-400">
+                  Scale Businesses.
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                From custom real estate engines and AI-powered CRMs to cross-platform mobile apps,
+                TIM builds practical, high-performance digital products.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={onExploreWork}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#EA580C] px-6 py-3.5 font-display text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C2410C] sm:text-base dark:bg-[#F97316] dark:hover:bg-orange-500"
+                >
+                  <span>Explore Case Studies</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onBookCall}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-display text-sm font-semibold text-slate-900 transition-colors hover:border-[#EA580C] hover:text-[#EA580C] sm:text-base dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+                >
+                  <span>Book a Strategy Call</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] dark:text-[#F5F5F7]">
-              Engineering Intelligent Software &amp; Digital Systems That Scale Businesses.
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B] sm:text-lg dark:text-[#A1A1AA]">
-              From custom real estate engines and AI-powered CRMs to cross-platform mobile apps,
-              TIM builds practical, high-performance digital products.
-            </p>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <button
-                type="button"
-                onClick={onExploreWork}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1D1D1F] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-black whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] sm:w-auto dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white dark:focus-visible:outline-[#F5F5F7]"
-              >
-                <span>Explore Case Studies</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onBookCall}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white px-7 py-3 text-sm font-semibold text-[#1D1D1F] transition-colors duration-150 hover:border-black/30 hover:bg-[#F5F5F7] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] sm:w-auto dark:border-white/[0.14] dark:bg-[#14151A] dark:text-[#F5F5F7] dark:hover:border-white/30 dark:hover:bg-[#1C1E26]"
-              >
-                <span>Book a Strategy Call</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Verified Architecture Footprint */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1AA]">
-              <span>Full-Stack Web &amp; Android</span>
-              <span aria-hidden="true">·</span>
-              <span>Multi-Tenant AI CRMs</span>
-              <span aria-hidden="true">·</span>
+            <div className="mt-8 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t border-slate-300/80 pt-5 font-mono text-[11px] text-slate-600 sm:text-xs dark:border-white/10 dark:text-slate-400">
+              <span className="whitespace-nowrap">Full-Stack Web &amp; Android</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span className="whitespace-nowrap">Multi-Tenant AI CRMs</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
               <a
                 href={OFFICIAL_CHANNELS.githubReposUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#1D1D1F] hover:decoration-[#1D1D1F] dark:decoration-white/25 dark:hover:text-white dark:hover:decoration-white"
+                className="whitespace-nowrap font-semibold text-slate-900 underline decoration-slate-400 underline-offset-4 hover:text-[#EA580C] dark:text-white dark:hover:text-[#F97316]"
               >
                 Verified GitHub Repositories
               </a>
             </div>
           </div>
 
-          {/* Right Column: Clean Apple / Shopify Executive Solution Card */}
-          <div className="flex flex-col lg:col-span-5">
-            <div className="tim-command-box flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+          {/* Right 6 Cols: Restored Interactive TIM Solution Overview Card */}
+          <div className="lg:col-span-6">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-300 bg-white p-5 shadow-lg sm:p-7 dark:border-white/[0.12] dark:bg-[#0D111A]">
+              {/* Top Card Header */}
               <div>
-                {/* Header */}
-                <div className="flex items-center justify-between gap-3 border-b border-black/[0.07] pb-4 dark:border-white/[0.08]">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/[0.08]">
                   <div className="flex items-center gap-3">
-                    <TimLogo size="md" />
+                    <TimLogo size="sm" />
                     <div>
-                      <div className="text-sm font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <div className="font-display text-sm font-bold text-slate-900 dark:text-white">
                         TIM Solution Overview
                       </div>
-                      <div className="text-xs text-[#6E6E73] dark:text-[#A1A1AA]">
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
                         Parent Agency &amp; Product Studio
                       </div>
                     </div>
                   </div>
+
                   <a
                     href={OFFICIAL_CHANNELS.realEstateVerticalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#C81E37] hover:underline whitespace-nowrap shrink-0 dark:text-[#FB566E]"
+                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#EA580C] hover:underline whitespace-nowrap shrink-0 dark:text-[#F97316]"
                   >
-                    <span>TIM Real Estate</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>Real Estate Arm</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
 
-                {/* Clean Apple-style Segmented Tab Bar */}
+                {/* 3 Segmented Tabs: Agency Core | In-House SaaS | Verticals */}
                 <div
                   role="tablist"
-                  aria-label="TIM Business Division Views"
-                  className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-[#F5F5F7] p-1 dark:bg-[#0B0C0F]"
+                  aria-label="TIM Solution Division"
+                  className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-[#EDF1F6] p-1 dark:border-white/[0.08] dark:bg-[#040507]"
                 >
-                  {[
-                    { id: 'mother-agency' as const, label: 'Agency Core' },
-                    { id: 'saas-ecosystem' as const, label: 'In-House SaaS' },
-                    { id: 'real-estate' as const, label: 'Real Estate' },
-                  ].map((tab) => {
-                    const active = activeTab === tab.id;
+                  {(
+                    [
+                      { key: 'agency', label: 'Agency Core', Icon: Layers },
+                      { key: 'saas', label: 'In-House SaaS', Icon: Cpu },
+                      { key: 'realestate', label: 'Verticals', Icon: Building2 },
+                    ] as const
+                  ).map(({ key, label }) => {
+                    const active = activeTab === key;
                     return (
                       <button
-                        key={tab.id}
+                        key={key}
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        onClick={() => handleTabChange(tab.id)}
-                        className={`rounded-lg px-1.5 py-2 text-[11px] font-semibold transition-colors whitespace-nowrap sm:px-2.5 sm:text-xs ${
+                        onClick={() => setActiveTab(key)}
+                        className={`rounded-lg px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
                           active
-                            ? 'bg-white text-[#1D1D1F] shadow-xs dark:bg-[#1E2028] dark:text-[#F5F5F7]'
-                            : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1AA] dark:hover:text-[#F5F5F7]'
+                            ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200 dark:bg-[#171E2C] dark:text-white dark:ring-white/15'
+                            : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                         }`}
                       >
-                        {tab.label}
+                        {label}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Business Summary */}
+                {/* Active Tab Title & Summary */}
                 <div className="mt-5">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {activeTab === 'mother-agency' && (
-                      <Layers className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
+                  <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                    {activeTab === 'agency' && (
+                      <Layers className="h-4 w-4 shrink-0 text-[#EA580C] dark:text-[#F97316]" aria-hidden="true" />
                     )}
-                    {activeTab === 'saas-ecosystem' && (
-                      <Database className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
+                    {activeTab === 'saas' && (
+                      <Cpu className="h-4 w-4 shrink-0 text-[#EA580C] dark:text-[#F97316]" aria-hidden="true" />
                     )}
-                    {activeTab === 'real-estate' && (
-                      <Globe className="h-4 w-4 text-[#C81E37] dark:text-[#FB566E]" />
+                    {activeTab === 'realestate' && (
+                      <Building2 className="h-4 w-4 shrink-0 text-[#EA580C] dark:text-[#F97316]" aria-hidden="true" />
                     )}
-                    <span>{currentView.headline}</span>
+                    <span>{currentOverview.heading}</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#52525B] sm:text-sm dark:text-[#A1A1AA]">
-                    {currentView.description}
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {currentOverview.description}
                   </p>
+                </div>
 
-                  {/* Clean Interactive Delivery Milestones */}
-                  <div className="mt-5 border-t border-black/[0.07] pt-4 dark:border-white/[0.08]">
-                    <div className="grid grid-cols-3 gap-2">
-                      {currentView.pillars.map((stage, idx) => {
-                        const isCurrent = idx === activeStepIdx;
-                        return (
-                          <button
-                            key={stage.label}
-                            type="button"
-                            onClick={() => setActiveStepIdx(idx)}
-                            className={`rounded-xl border px-2 py-2 text-center transition-colors sm:px-2.5 sm:text-left ${
-                              isCurrent
-                                ? 'border-[#1D1D1F] bg-[#F5F5F7] dark:border-white/30 dark:bg-[#1C1E26]'
-                                : 'border-black/[0.07] bg-white hover:border-black/20 dark:border-white/[0.08] dark:bg-[#14151A] dark:hover:border-white/20'
-                            }`}
-                          >
-                            <div
-                              className={`text-[11px] font-semibold whitespace-nowrap ${
-                                isCurrent
-                                  ? 'text-[#1D1D1F] dark:text-[#F5F5F7]'
-                                  : 'text-[#6E6E73] dark:text-[#A1A1AA]'
-                              }`}
-                            >
-                              {stage.label}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
+                {/* Interactive 3-Step Pills: 01. Scope | 02. Build & AI | 03. Launch */}
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      { id: '01', label: '01. Scope' },
+                      { id: '02', label: '02. Build & AI' },
+                      { id: '03', label: '03. Launch' },
+                    ] as const
+                  ).map((step) => {
+                    const selected = activeStep === step.id;
+                    return (
+                      <button
+                        key={step.id}
+                        type="button"
+                        onClick={() => setActiveStep(step.id)}
+                        className={`rounded-lg border px-3 py-2 text-left font-mono text-xs font-semibold transition-all ${
+                          selected
+                            ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C] dark:border-[#F97316] dark:bg-[#F97316]/15 dark:text-[#FB923C]'
+                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-white/[0.08] dark:bg-black/40 dark:text-slate-400 dark:hover:text-white'
+                        }`}
+                      >
+                        {step.label}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                    <p className="mt-3 flex min-h-[2.5rem] items-start gap-2 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C81E37] dark:text-[#FB566E]" />
-                      <span>{currentView.pillars[activeStepIdx].detail}</span>
-                    </p>
-                  </div>
-
-                  {/* Verified Specs */}
-                  <dl className="mt-3 divide-y divide-black/[0.06] border-t border-black/[0.07] text-xs dark:divide-white/[0.07] dark:border-white/[0.08]">
-                    {currentView.rows.map((row) => (
-                      <div key={row.label} className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-[#6E6E73] dark:text-[#A1A1AA]">{row.label}</dt>
-                        <dd
-                          className={
-                            row.highlight
-                              ? 'text-right font-semibold text-[#C81E37] dark:text-[#FB566E]'
-                              : 'text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]'
-                          }
-                        >
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-xs leading-relaxed text-slate-700 dark:border-white/[0.08] dark:bg-black/40 dark:text-slate-300">
+                  <Check
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EA580C] dark:text-[#F97316]"
+                    aria-hidden="true"
+                  />
+                  <span>{currentOverview.steps[activeStep]}</span>
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-black/[0.07] pt-3.5 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1AA]">
-                <span>Direct engineering ownership to launch</span>
-                <a
-                  href="#crm-systems"
-                  className="font-semibold text-[#1D1D1F] transition-colors hover:text-[#C81E37] dark:text-[#F5F5F7] dark:hover:text-[#FB566E]"
-                >
-                  Inspect Stack →
-                </a>
+              {/* Spec Summary Rows & Footer Action */}
+              <div className="mt-5 border-t border-slate-200 pt-4 dark:border-white/[0.08]">
+                <div className="space-y-2.5 text-xs">
+                  {currentOverview.rows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center justify-between gap-4"
+                    >
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {row.label}
+                      </span>
+                      <span className="text-right font-mono font-semibold text-slate-900 dark:text-white">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3.5 text-xs dark:border-white/[0.08]">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    Direct engineering ownership to launch
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onInspectStack}
+                    className="inline-flex items-center gap-1 font-display font-semibold text-[#EA580C] hover:underline dark:text-[#F97316]"
+                  >
+                    <span>Inspect Stack</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Full-Width Ecosystem Strip */}
-        <div className="mt-14 border-t border-black/[0.07] pt-8 dark:border-white/[0.08]">
-          <div className="mb-4 text-xs font-semibold tracking-wide text-[#6E6E73] dark:text-[#A1A1AA]">
-            Active TIM Verticals &amp; Proprietary Platforms
+        {/* Clean 4-Metric Verified Studio Strip matching Real Estate Flagship */}
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              Production Builds
+            </div>
+            <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
+              <span>11+</span>
+              <span className="font-mono text-xs font-semibold text-[#EA580C] dark:text-[#F97316]">
+                verified
+              </span>
+            </div>
+            <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Web, CRMs &amp; Google Play
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-            {ECOSYSTEM_STRIP.map((node) => (
-              <NeonCard key={node.name} className="rounded-2xl">
-                <a
-                  href={node.href}
-                  target={node.external ? '_blank' : undefined}
-                  rel={node.external ? 'noopener noreferrer' : undefined}
-                  className="group flex h-full flex-col justify-between p-4"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[#1D1D1F] group-hover:text-[#C81E37] dark:text-[#F5F5F7] dark:group-hover:text-[#FB566E]">
-                      {node.name}
-                    </span>
-                    {node.external && (
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#6E6E73] group-hover:text-[#C81E37] dark:text-[#A1A1AA] dark:group-hover:text-[#FB566E]" />
-                    )}
-                  </div>
-                  <div className="mt-1.5 text-xs leading-snug text-[#52525B] dark:text-[#A1A1AA]">
-                    {node.role}
-                  </div>
-                  <div className="mt-3 text-[11px] font-semibold text-[#C81E37] dark:text-[#FB566E]">
-                    {node.status}
-                  </div>
-                </a>
-              </NeonCard>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* Calm Shopify/Xixify-Style Shipped Systems Strip (No flashy scrolling ticker) */}
-      <div className="border-t border-black/[0.07] bg-white px-4 py-4 dark:border-white/[0.08] dark:bg-[#101115]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#6E6E73] sm:px-6 lg:px-8 dark:text-[#A1A1AA]">
-          <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-            Verified Releases:
-          </span>
-          {PLATFORM_STACK.map((item, idx) => (
-            <React.Fragment key={item}>
-              <span>{item}</span>
-              {idx < PLATFORM_STACK.length - 1 && (
-                <span aria-hidden="true" className="text-black/20 dark:text-white/20">
-                  ·
-                </span>
-              )}
-            </React.Fragment>
-          ))}
+          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              AI Lead Triage
+            </div>
+            <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
+              <span>11s</span>
+              <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                24/7
+              </span>
+            </div>
+            <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              WhatsApp &amp; CounselPilot SLA
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              Website Ownership
+            </div>
+            <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">
+              <span>12 Mo</span>
+              <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+                to own
+              </span>
+            </div>
+            <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Keep source code or stay hosted
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-300 bg-white/95 p-4 shadow-xs sm:p-5 dark:border-white/[0.09] dark:bg-[#0D111A]/90">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              Delivery Regions
+            </div>
+            <div className="mt-1.5 flex items-baseline gap-1.5 font-display text-2xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+              <span>EU · CY · Global</span>
+            </div>
+            <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Cyprus, Europe &amp; South Asia
+            </div>
+          </div>
         </div>
       </div>
     </section>

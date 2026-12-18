@@ -4,11 +4,15 @@ import {
 } from '../data/projects';
 
 export type InquiryServiceOption =
-  | 'Real Estate Website'
+  | 'Custom Web Platform'
   | 'Custom CRM'
   | 'Mobile/Web App'
   | 'AI Automation'
+  | 'Real Estate Vertical'
+  | 'Real Estate Website'
   | 'Other';
+
+export type CurrencyCode = 'EUR' | 'USD';
 
 export interface InquiryFormInput {
   name: string;
@@ -31,20 +35,62 @@ export interface SubmittedInquiry extends InquiryFormInput {
   submittedAtIso: string;
 }
 
+export interface RoiCalculation {
+  annualRecoverableEur: number;
+  extraDealsPerMonth: number;
+}
+
 export const SERVICE_OPTIONS: InquiryServiceOption[] = [
-  'Real Estate Website',
+  'Custom Web Platform',
   'Custom CRM',
   'Mobile/Web App',
   'AI Automation',
+  'Real Estate Vertical',
   'Other',
 ];
 
 export const BUDGET_OPTIONS: string[] = [
+  '€299/mo (12-Mo Rent-to-Own Web Platform)',
   '$1,500 – $3,500 (Focused MVP / Web Platform)',
   '$3,500 – $7,500 (Custom CRM / Multi-Role System)',
   '$7,500 – $15,000+ (Enterprise Platform / Full SaaS)',
   'Flexible / Need Architecture Scoping',
 ];
+
+export const EUR_TO_USD_RATE = 1.09;
+
+/**
+ * Formats EUR base price into EUR or USD cleanly rounded to nearest 10 when converted.
+ */
+export function formatOfferPrice(eurAmount: number, currency: CurrencyCode): string {
+  if (currency === 'USD') {
+    const converted = Math.round((eurAmount * EUR_TO_USD_RATE) / 10) * 10;
+    return `$${converted.toLocaleString('en-US')}`;
+  }
+  return `€${Math.round(eurAmount).toLocaleString('en-US')}`;
+}
+
+/**
+ * Calculates conservative annual recoverable revenue from missed/slow follow-ups
+ * assuming 10% of missed inquiries close with instant AI lead capture & CRM routing.
+ */
+export function calculateMissedRevenueRecovery(
+  avgCommissionEur: number,
+  monthlyLeads: number,
+  missedRatePct: number
+): RoiCalculation {
+  const safeCommission = Math.max(0, avgCommissionEur);
+  const safeLeads = Math.max(0, monthlyLeads);
+  const safeMissed = Math.max(0, Math.min(100, missedRatePct));
+
+  const extraDealsPerMonth = safeLeads * (safeMissed / 100) * 0.1;
+  const annualRecoverableEur = Math.round(extraDealsPerMonth * safeCommission * 12);
+
+  return {
+    annualRecoverableEur,
+    extraDealsPerMonth: Number(extraDealsPerMonth.toFixed(1)),
+  };
+}
 
 /**
  * Filters portfolio projects by category tab and optional search term.
